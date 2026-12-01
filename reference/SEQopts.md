@@ -30,6 +30,7 @@ SEQopts(
   end_of_fup.window = 0,
   excused = FALSE,
   excused.cols = c(NA, NA),
+  expand.batch_size = NA,
   expand.only = FALSE,
   fastglm.method = 2L,
   followup.class = FALSE,
@@ -73,6 +74,7 @@ SEQopts(
   weight.preexpansion = TRUE,
   weight.spline = FALSE,
   weight.spline.df = 4L,
+  weight.stabilized = TRUE,
   weight.upper = Inf,
   weighted = FALSE
 )
@@ -92,8 +94,12 @@ SEQopts(
 
 - bootstrap.sample:
 
-  Numeric: percentage of data to use when bootstrapping, should be in
-  \[0, 1\], default is `0.8`
+  Numeric: proportion of subjects drawn (with replacement) in each
+  bootstrap resample, should be in (0, 1\], default is `0.8`. Values
+  below `1` give an m-out-of-n bootstrap, which is faster on large data;
+  the bootstrap estimates are rescaled by `sqrt(bootstrap.sample)`
+  around the full-data estimate (ratios on the log scale) so that
+  standard errors and confidence intervals refer to the full sample size
 
 - bootstrap.CI:
 
@@ -213,6 +219,14 @@ SEQopts(
   in the same order; column i excuses a switch away from
   `treat.level[[i]]` (e.g. `excusedZero = 1` excuses a switch from 0 to
   1)
+
+- expand.batch_size:
+
+  Integer: number of IDs expanded at a time. The expansion works one
+  batch of IDs at a time and stacks the results, which gives the same
+  expanded data while keeping the memory used by the expansion to that
+  of one batch. `Inf` expands every ID at once. Default `NA` chooses
+  batches of about one million expanded rows
 
 - expand.only:
 
@@ -394,13 +408,23 @@ SEQopts(
 
 - selection.prob:
 
-  Numeric: percent of total IDs to select for `selection.random`, should
-  be bound \[0, 1\], default is `0.8`
+  Numeric: proportion of the trials starting on the first treatment
+  level in `treat.level` to keep when `selection.random = TRUE`, should
+  be in (0, 1\], default is `0.8`
 
 - selection.random:
 
-  Logical: randomly selects IDs with replacement to run analysis,
-  default `FALSE`
+  Logical: randomly subsample the trials starting on the first treatment
+  level in `treat.level` (e.g. the untreated), keeping a proportion
+  `selection.prob` of them, sampled without replacement, and all other
+  trials. This reduces computation. The models are fit on the kept
+  trials unweighted - selection depends only on baseline treatment,
+  which the outcome model conditions on - while the risks and hazard
+  ratios are standardized with the kept trials of the first level
+  weighted by `1 / selection.prob`, so they refer to all trials.
+  Selection is made once, from `seed`; bootstrap confidence intervals,
+  which resample subjects from the kept trials, include the variability
+  it adds. Ignored when `selection.first_trial = TRUE`, default `FALSE`
 
 - subgroup:
 
@@ -492,6 +516,13 @@ SEQopts(
   knots at quantiles of the term. Must be `>= 1`; `df = 1` is equivalent
   to a linear term and is generally not what you want. Default is `4` (3
   interior knots)
+
+- weight.stabilized:
+
+  Logical: use stabilized IP weights, default is `TRUE`. `FALSE` fits no
+  numerator models, so the treatment weights are cumulative products of
+  `1 / denominator` and any `numerator` is ignored; LTFU and visit
+  weights keep their numerators
 
 - weight.upper:
 

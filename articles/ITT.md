@@ -69,19 +69,19 @@ km_curve(model, plot.type = "risk")        # retrieve risk plot
 
 risk_data(model)
 #> Index: <Followup>
-#>    Method Followup      A      Risk   95% LCI  95% UCI         SE
-#>    <char>    <num> <char>     <num>     <num>    <num>      <num>
-#> 1:    ITT       60      0 0.8372582 0.7519414 0.922575 0.04352979
-#> 2:    ITT       60      1 0.8744359 0.8461448 0.902727 0.01443450
+#>    Method Followup      A      Risk   95% LCI   95% UCI         SE
+#>    <char>    <num> <char>     <num>     <num>     <num>      <num>
+#> 1:    ITT       60      0 0.8372582 0.7609485 0.9135679 0.03893423
+#> 2:    ITT       60      1 0.8744359 0.8491316 0.8997402 0.01291061
 risk_comparison(model)
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60 risk_0 risk_1  1.0444041  0.9648478   1.130520 0.04042492
-#> 2:       60 risk_1 risk_0  0.9574838  0.8845486   1.036433 0.04042492
-#>    Risk Difference RD 95% LCI RD 95% UCI      RD SE
-#>              <num>      <num>      <num>      <num>
-#> 1:      0.03717768 -0.0278918  0.1022472 0.03319932
-#> 2:     -0.03717768 -0.1022472  0.0278918 0.03319932
+#> 1:       60 risk_0 risk_1  1.0444041  0.9729523   1.121103 0.03615714
+#> 2:       60 risk_1 risk_0  0.9574838  0.8919786   1.027800 0.03615714
+#>    Risk Difference  RD 95% LCI RD 95% UCI      RD SE
+#>              <num>       <num>      <num>      <num>
+#> 1:      0.03717768 -0.02102223 0.09537759 0.02969438
+#> 2:     -0.03717768 -0.09537759 0.02102223 0.02969438
 ```
 
 ## ITT with 5 bootstrap samples and losses-to-followup
@@ -149,17 +149,17 @@ risk_data(model)
 #> Index: <Followup>
 #>    Method Followup      A       Risk 95% LCI    95% UCI         SE
 #>    <char>    <num> <char>      <num>   <num>      <num>      <num>
-#> 1:    ITT       60      0 0.02374360       0 0.05562653 0.01626710
-#> 2:    ITT       60      1 0.02614576       0 0.07255455 0.02367839
+#> 1:    ITT       60      0 0.02374360       0 0.05226056 0.01454974
+#> 2:    ITT       60      1 0.02614576       0 0.06765504 0.02117859
 risk_comparison(model)
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60 risk_0 risk_1  1.1011710  0.8154451   1.487013  0.1532658
-#> 2:       60 risk_1 risk_0  0.9081242  0.6724890   1.226324  0.1532658
+#> 1:       60 risk_0 risk_1  1.1011710  0.8417202   1.440595  0.1370851
+#> 2:       60 risk_1 risk_0  0.9081242  0.6941578   1.188043  0.1370851
 #>    Risk Difference  RD 95% LCI RD 95% UCI       RD SE
 #>              <num>       <num>      <num>       <num>
-#> 1:     0.002402164 -0.01469810 0.01950243 0.008724784
-#> 2:    -0.002402164 -0.01950243 0.01469810 0.008724784
+#> 1:     0.002402164 -0.01289278 0.01769710 0.007803684
+#> 2:    -0.002402164 -0.01769710 0.01289278 0.007803684
 ```
 
 ## ITT with 5 bootstrap samples and competing events
@@ -223,17 +223,17 @@ risk_data(model)
 #> Index: <Followup>
 #>    Method Followup      A       Risk 95% LCI    95% UCI         SE
 #>    <char>    <num> <char>      <num>   <num>      <num>      <num>
-#> 1:    ITT       60      0 0.02185652       0 0.05072346 0.01472830
-#> 2:    ITT       60      1 0.02381601       0 0.06530060 0.02116599
+#> 1:    ITT       60      0 0.02118036       0 0.04697960 0.01316312
+#> 2:    ITT       60      1 0.02340018       0 0.06020067 0.01877610
 risk_comparison(model)
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1  1.0896524  0.8076389   1.470140  0.1528084
-#> 2:       60  inc_1  inc_0  0.9177239  0.6802073   1.238177  0.1528084
+#> 1:       60  inc_0  inc_1  1.1048054  0.8539965   1.429274  0.1313786
+#> 2:       60  inc_1  inc_0  0.9051368  0.6996559   1.170965  0.1313786
 #>    Risk Difference  RD 95% LCI RD 95% UCI       RD SE
 #>              <num>       <num>      <num>       <num>
-#> 1:     0.001959489 -0.01330796 0.01722693 0.007789656
-#> 2:    -0.001959489 -0.01722693 0.01330796 0.007789656
+#> 1:     0.002219816 -0.01097548 0.01541511 0.006732419
+#> 2:    -0.002219816 -0.01541511 0.01097548 0.006732419
 ```
 
 ## ITT hazard ratio with 5 bootstrap samples and competing events
@@ -288,7 +288,7 @@ model <- SEQuential(data, id.col = "ID",
 # retrieve hazard ratios
 hazard_ratio(model)
 #> Hazard ratio          LCI          UCI 
-#>    1.1241440    0.8026793    1.5743518
+#>    1.1241440    0.8349415    1.5135188
 ```
 
 ## ITT with 5 bootstrap samples and competing events in subgroups defined by sex
@@ -362,33 +362,33 @@ risk_data(model)
 #> Index: <Followup>
 #>    Method Followup      A       Risk 95% LCI    95% UCI         SE
 #>    <char>    <num> <char>      <num>   <num>      <num>      <num>
-#> 1:    ITT       60      0 0.03899522       0 0.09652552 0.02935273
-#> 2:    ITT       60      1 0.04636067       0 0.13916636 0.04735071
+#> 1:    ITT       60      0 0.03923383       0 0.09356531 0.02772066
+#> 2:    ITT       60      1 0.04659544       0 0.13557436 0.04539824
 #> 
 #> $sex_1
 #> Index: <Followup>
 #>    Method Followup      A       Risk     95% LCI    95% UCI          SE
 #>    <char>    <num> <char>      <num>       <num>      <num>       <num>
-#> 1:    ITT       60      0 0.01568018 0.004564467 0.02679590 0.005671387
-#> 2:    ITT       60      1 0.01459275 0.003737249 0.02544825 0.005538623
+#> 1:    ITT       60      0 0.01531631 0.005669145 0.02496348 0.004922114
+#> 2:    ITT       60      1 0.01459415 0.004905144 0.02428315 0.004943461
 risk_comparison(model)
 #> $sex_0
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1  1.1888809  0.5300710   2.666507  0.4121284
-#> 2:       60  inc_1  inc_0  0.8411272  0.3750225   1.886540  0.4121284
+#> 1:       60  inc_0  inc_1  1.1876344  0.5812207   2.426747  0.3645925
+#> 2:       60  inc_1  inc_0  0.8420099  0.4120743   1.720517  0.3645925
 #>    Risk Difference  RD 95% LCI RD 95% UCI      RD SE
 #>              <num>       <num>      <num>      <num>
-#> 1:     0.007365452 -0.05355656 0.06828746 0.03108323
-#> 2:    -0.007365452 -0.06828746 0.05355656 0.03108323
+#> 1:     0.007361617 -0.04995181 0.06467504 0.02924208
+#> 2:    -0.007361617 -0.06467504 0.04995181 0.02924208
 #> 
 #> $sex_1
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1  0.9306493  0.6191457   1.398876  0.2079333
-#> 2:       60  inc_1  inc_0  1.0745186  0.7148596   1.615129  0.2079333
+#> 1:       60  inc_0  inc_1  0.9528501  0.6503008   1.396159   0.194913
+#> 2:       60  inc_1  inc_0  1.0494830  0.7162509   1.537750   0.194913
 #>    Risk Difference   RD 95% LCI  RD 95% UCI       RD SE
 #>              <num>        <num>       <num>       <num>
-#> 1:    -0.001087432 -0.008536249 0.006361386 0.003800487
-#> 2:     0.001087432 -0.006361386 0.008536249 0.003800487
+#> 1:   -0.0007221626 -0.007671405 0.006227080 0.003545597
+#> 2:    0.0007221626 -0.006227080 0.007671405 0.003545597
 ```

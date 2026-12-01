@@ -55,8 +55,20 @@ model <- SEQuential(data, id.col = "ID",
 #> Final analysis dataset: 248,485 observations, 15 variables
 #> 
 #> Moving forward with dose-response analysis
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> 
 #> Bootstrapping with 80% of 300 subjects (240 subjects, ~198,788 observations per resample) 5 times
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> 
 #> dose-response model created successfully
 #> 
@@ -75,17 +87,17 @@ risk_data(model)
 #> Index: <Followup>
 #>           Method Followup      A      Risk    95% LCI   95% UCI         SE
 #>           <char>    <num> <char>     <num>      <num>     <num>      <num>
-#> 1: dose-response       60      0 0.5282782 0.03851259 1.0000000 0.24988501
-#> 2: dose-response       60      1 0.8949096 0.85228977 0.9375295 0.02174522
+#> 1: dose-response       60      0 0.5282782 0.09021852 0.9663379 0.22350395
+#> 2: dose-response       60      1 0.8949096 0.85678926 0.9330300 0.01944951
 risk_comparison(model)
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60 risk_0 risk_1  1.6940120  0.7612927   3.769479  0.4080876
-#> 2:       60 risk_1 risk_0  0.5903146  0.2652887   1.313555  0.4080876
-#>    Risk Difference RD 95% LCI RD 95% UCI     RD SE
-#>              <num>      <num>      <num>     <num>
-#> 1:       0.3666314 -0.1084919  0.8417547 0.2424143
-#> 2:      -0.3666314 -0.8417547  0.1084919 0.2424143
+#> 1:       60 risk_0 risk_1  1.6940120  0.8283692   3.464248  0.3650047
+#> 2:       60 risk_1 risk_0  0.5903146  0.2886629   1.207191  0.3650047
+#>    Risk Difference  RD 95% LCI RD 95% UCI    RD SE
+#>              <num>       <num>      <num>    <num>
+#> 1:       0.3666314 -0.05833181 0.79159462 0.216822
+#> 2:      -0.3666314 -0.79159462 0.05833181 0.216822
 ```
 
 ## Dose-response with 5 bootstrap samples and losses-to-followup
@@ -153,17 +165,17 @@ risk_data(model)
 #> Index: <Followup>
 #>           Method Followup      A        Risk 95% LCI    95% UCI         SE
 #>           <char>    <num> <char>       <num>   <num>      <num>      <num>
-#> 1: dose-response       60      0 0.007952468       0 0.04501433 0.01890946
-#> 2: dose-response       60      1 0.018718195       0 0.04142307 0.01158433
+#> 1: dose-response       60      0 0.007952468       0 0.04110160 0.01691313
+#> 2: dose-response       60      1 0.018718195       0 0.03902605 0.01036134
 risk_comparison(model)
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60 risk_0 risk_1  2.3537592 0.21044019  26.326637   1.231945
-#> 2:       60 risk_1 risk_0  0.4248523 0.03798434   4.751944   1.231945
+#> 1:       60 risk_0 risk_1  2.3537592 0.27154127  20.402727   1.101885
+#> 2:       60 risk_1 risk_0  0.4248523 0.04901306   3.682681   1.101885
 #>    Risk Difference  RD 95% LCI RD 95% UCI      RD SE
 #>              <num>       <num>      <num>      <num>
-#> 1:      0.01076573 -0.01819694 0.03972839 0.01477714
-#> 2:     -0.01076573 -0.03972839 0.01819694 0.01477714
+#> 1:      0.01076573 -0.01513927 0.03667072 0.01321708
+#> 2:     -0.01076573 -0.03667072 0.01513927 0.01321708
 ```
 
 ## Dose-response with 5 bootstrap samples and competing events
@@ -207,8 +219,32 @@ model <- SEQuential(data, id.col = "ID",
 #> Final analysis dataset: 1,119,229 observations, 16 variables
 #> 
 #> Moving forward with dose-response analysis
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> 
 #> Bootstrapping with 80% of 1,000 subjects (800 subjects, ~895,383 observations per resample) 5 times
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> 
 #> dose-response model created successfully
 #> 
@@ -225,19 +261,19 @@ km_curve(model, plot.type = "risk")
 
 risk_data(model)
 #> Index: <Followup>
-#>           Method Followup      A        Risk 95% LCI    95% UCI         SE
-#>           <char>    <num> <char>       <num>   <num>      <num>      <num>
-#> 1: dose-response       60      0 0.007586789       0 0.04126782 0.01718451
-#> 2: dose-response       60      1 0.003641046       0 0.03315852 0.01506021
+#>           Method Followup      A        Risk 95% LCI    95% UCI          SE
+#>           <char>    <num> <char>       <num>   <num>      <num>       <num>
+#> 1: dose-response       60      0 0.007489485       0 0.03528195 0.014180091
+#> 2: dose-response       60      1 0.017202435       0 0.03481793 0.008987661
 risk_comparison(model)
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1  0.4799192 0.03776639   6.098608   1.297064
-#> 2:       60  inc_1  inc_0  2.0836841 0.16397183  26.478569   1.297064
-#>    Risk Difference  RD 95% LCI RD 95% UCI      RD SE
-#>              <num>       <num>      <num>      <num>
-#> 1:    -0.003945743 -0.03928796 0.03139647 0.01803207
-#> 2:     0.003945743 -0.03139647 0.03928796 0.01803207
+#> 1:       60  inc_0  inc_1  2.2968783  0.3152586  16.734357    1.01324
+#> 2:       60  inc_1  inc_0  0.4353735  0.0597573   3.171999    1.01324
+#>    Risk Difference  RD 95% LCI RD 95% UCI     RD SE
+#>              <num>       <num>      <num>     <num>
+#> 1:      0.00971295 -0.01186313 0.03128903 0.0110084
+#> 2:     -0.00971295 -0.03128903 0.01186313 0.0110084
 ```
 
 ## Dose-response hazard ratio with 5 bootstrap samples and competing events
@@ -292,7 +328,7 @@ model <- SEQuential(data, id.col = "ID",
 # retrieve hazard ratios
 hazard_ratio(model)
 #> Hazard ratio          LCI          UCI 
-#>    1.0922586    0.9723626    1.2269383
+#>     1.092259     1.006041     1.185865
 ```
 
 ## Dose-response with 5 bootstrap samples and competing events in subgroups defined by sex
@@ -337,8 +373,52 @@ model <- SEQuential(data, id.col = "ID",
 #> Final analysis dataset: 1,119,229 observations, 16 variables
 #> 
 #> Moving forward with dose-response analysis
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> 
 #> Bootstrapping with 80% of 1,000 subjects (800 subjects, ~895,383 observations per resample) 5 times
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> 
 #> dose-response model created successfully
 #> 
@@ -366,33 +446,33 @@ risk_data(model)
 #> Index: <Followup>
 #>           Method Followup      A       Risk 95% LCI    95% UCI         SE
 #>           <char>    <num> <char>      <num>   <num>      <num>      <num>
-#> 1: dose-response       60      0 0.01063229       0 0.10408278 0.04767970
-#> 2: dose-response       60      1 0.02718814       0 0.07167468 0.02269763
+#> 1: dose-response       60      0 0.01044848       0 0.09268097 0.04195612
+#> 2: dose-response       60      1 0.02583822       0 0.06051715 0.01769366
 #> 
 #> $sex_1
 #> Index: <Followup>
-#>           Method Followup      A        Risk 95% LCI    95% UCI          SE
-#>           <char>    <num> <char>       <num>   <num>      <num>       <num>
-#> 1: dose-response       60      0 0.006494985       0 0.01409034 0.003875252
-#> 2: dose-response       60      1 0.005925412       0 0.02610814 0.010297499
+#>           Method Followup      A        Risk     95% LCI    95% UCI          SE
+#>           <char>    <num> <char>       <num>       <num>      <num>       <num>
+#> 1: dose-response       60      0 0.006472196 0.000000000 0.01316635 0.003415446
+#> 2: dose-response       60      1 0.013856994 0.002770533 0.02494346 0.005656462
 risk_comparison(model)
 #> $sex_0
 #>    Followup    A_x    A_y Risk Ratio  RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>       <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1  2.5571299 0.006840718   955.8812   3.022376
-#> 2:       60  inc_1  inc_0  0.3910634 0.001046155   146.1835   3.022376
+#> 1:       60  inc_0  inc_1  2.4729157 0.031032019  197.06459   2.233783
+#> 2:       60  inc_1  inc_0  0.4043809 0.005074478   32.22478   2.233783
 #>    Risk Difference  RD 95% LCI RD 95% UCI      RD SE
 #>              <num>       <num>      <num>      <num>
-#> 1:      0.01655585 -0.06846066 0.10157237 0.04337657
-#> 2:     -0.01655585 -0.10157237 0.06846066 0.04337657
+#> 1:      0.01538974 -0.03608651 0.06686598 0.02626387
+#> 2:     -0.01538974 -0.06686598 0.03608651 0.02626387
 #> 
 #> $sex_1
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1  0.9123056  0.1358191   6.128016  0.9717787
-#> 2:       60  inc_1  inc_0  1.0961239  0.1631850   7.362734  0.9717787
-#>    Risk Difference  RD 95% LCI RD 95% UCI      RD SE
-#>              <num>       <num>      <num>      <num>
-#> 1:   -0.0005695735 -0.02407448 0.02293534 0.01199252
-#> 2:    0.0005695735 -0.02293534 0.02407448 0.01199252
+#> 1:       60  inc_0  inc_1  2.1410036  0.5303226   8.643600  0.7120256
+#> 2:       60  inc_1  inc_0  0.4670707  0.1156925   1.885645  0.7120256
+#>    Risk Difference   RD 95% LCI  RD 95% UCI       RD SE
+#>              <num>        <num>       <num>       <num>
+#> 1:     0.007384798 -0.008485615 0.023255212 0.008097299
+#> 2:    -0.007384798 -0.023255212 0.008485615 0.008097299
 ```

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SEQTaRget</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.4.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.4.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,7 +47,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Parameter Builder for SEQuential Model and Estimates</h1>
-      <small class="dont-index">Source: <a href="https://github.com/CausalInference/SEQTaRget/blob/v1.4.5/R/SEQopts.R" class="external-link"><code>R/SEQopts.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/CausalInference/SEQTaRget/blob/main/R/SEQopts.R" class="external-link"><code>R/SEQopts.R</code></a></small>
       <div class="d-none name"><code>SEQopts.Rd</code></div>
     </div>
 
@@ -82,6 +82,7 @@
 <span>  end_of_fup.window <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  excused <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  excused.cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span><span class="op">)</span>,</span>
+<span>  expand.batch_size <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  expand.only <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  fastglm.method <span class="op">=</span> <span class="fl">2L</span>,</span>
 <span>  followup.class <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -125,6 +126,7 @@
 <span>  weight.preexpansion <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  weight.spline <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  weight.spline.df <span class="op">=</span> <span class="fl">4L</span>,</span>
+<span>  weight.stabilized <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  weight.upper <span class="op">=</span> <span class="cn">Inf</span>,</span>
 <span>  weighted <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -143,7 +145,7 @@
 
 
 <dt id="arg-bootstrap-sample">bootstrap.sample<a class="anchor" aria-label="anchor" href="#arg-bootstrap-sample"></a></dt>
-<dd><p>Numeric: percentage of data to use when bootstrapping, should be in [0, 1], default is <code>0.8</code></p></dd>
+<dd><p>Numeric: proportion of subjects drawn (with replacement) in each bootstrap resample, should be in (0, 1], default is <code>0.8</code>. Values below <code>1</code> give an m-out-of-n bootstrap, which is faster on large data; the bootstrap estimates are rescaled by <code>sqrt(bootstrap.sample)</code> around the full-data estimate (ratios on the log scale) so that standard errors and confidence intervals refer to the full sample size</p></dd>
 
 
 <dt id="arg-bootstrap-ci">bootstrap.CI<a class="anchor" aria-label="anchor" href="#arg-bootstrap-ci"></a></dt>
@@ -228,6 +230,10 @@
 
 <dt id="arg-excused-cols">excused.cols<a class="anchor" aria-label="anchor" href="#arg-excused-cols"></a></dt>
 <dd><p>List: column names for treatment switch excuses, one per <code>treat.level</code> in the same order; column i excuses a switch away from <code>treat.level[[i]]</code> (e.g. <code>excusedZero = 1</code> excuses a switch from 0 to 1)</p></dd>
+
+
+<dt id="arg-expand-batch-size">expand.batch_size<a class="anchor" aria-label="anchor" href="#arg-expand-batch-size"></a></dt>
+<dd><p>Integer: number of IDs expanded at a time. The expansion works one batch of IDs at a time and stacks the results, which gives the same expanded data while keeping the memory used by the expansion to that of one batch. <code>Inf</code> expands every ID at once. Default <code>NA</code> chooses batches of about one million expanded rows</p></dd>
 
 
 <dt id="arg-expand-only">expand.only<a class="anchor" aria-label="anchor" href="#arg-expand-only"></a></dt>
@@ -339,11 +345,11 @@
 
 
 <dt id="arg-selection-prob">selection.prob<a class="anchor" aria-label="anchor" href="#arg-selection-prob"></a></dt>
-<dd><p>Numeric: percent of total IDs to select for <code>selection.random</code>, should be bound [0, 1], default is <code>0.8</code></p></dd>
+<dd><p>Numeric: proportion of the trials starting on the first treatment level in <code>treat.level</code> to keep when <code>selection.random = TRUE</code>, should be in (0, 1], default is <code>0.8</code></p></dd>
 
 
 <dt id="arg-selection-random">selection.random<a class="anchor" aria-label="anchor" href="#arg-selection-random"></a></dt>
-<dd><p>Logical: randomly selects IDs with replacement to run analysis, default <code>FALSE</code></p></dd>
+<dd><p>Logical: randomly subsample the trials starting on the first treatment level in <code>treat.level</code> (e.g. the untreated), keeping a proportion <code>selection.prob</code> of them, sampled without replacement, and all other trials. This reduces computation. The models are fit on the kept trials unweighted - selection depends only on baseline treatment, which the outcome model conditions on - while the risks and hazard ratios are standardized with the kept trials of the first level weighted by <code>1 / selection.prob</code>, so they refer to all trials. Selection is made once, from <code>seed</code>; bootstrap confidence intervals, which resample subjects from the kept trials, include the variability it adds. Ignored when <code>selection.first_trial = TRUE</code>, default <code>FALSE</code></p></dd>
 
 
 <dt id="arg-subgroup">subgroup<a class="anchor" aria-label="anchor" href="#arg-subgroup"></a></dt>
@@ -400,6 +406,10 @@
 
 <dt id="arg-weight-spline-df">weight.spline.df<a class="anchor" aria-label="anchor" href="#arg-weight-spline-df"></a></dt>
 <dd><p>Integer: degrees of freedom passed to <code><a href="https://rdrr.io/r/splines/ns.html" class="external-link">splines::ns()</a></code> when <code>weight.spline = TRUE</code>. With <code>df = k</code>, <code>ns()</code> places <code>k - 1</code> interior knots at quantiles of the term. Must be <code>&gt;= 1</code>; <code>df = 1</code> is equivalent to a linear term and is generally not what you want. Default is <code>4</code> (3 interior knots)</p></dd>
+
+
+<dt id="arg-weight-stabilized">weight.stabilized<a class="anchor" aria-label="anchor" href="#arg-weight-stabilized"></a></dt>
+<dd><p>Logical: use stabilized IP weights, default is <code>TRUE</code>. <code>FALSE</code> fits no numerator models, so the treatment weights are cumulative products of <code>1 / denominator</code> and any <code>numerator</code> is ignored; LTFU and visit weights keep their numerators</p></dd>
 
 
 <dt id="arg-weight-upper">weight.upper<a class="anchor" aria-label="anchor" href="#arg-weight-upper"></a></dt>

@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SEQTaRget</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.4.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.4.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Defining your SEQopts()</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/CausalInference/SEQTaRget/blob/v1.4.5/vignettes/seqopts.Rmd" class="external-link"><code>vignettes/seqopts.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/CausalInference/SEQTaRget/blob/main/vignettes/seqopts.Rmd" class="external-link"><code>vignettes/seqopts.Rmd</code></a></small>
       <div class="d-none name"><code>seqopts.Rmd</code></div>
     </div>
 
@@ -198,43 +198,51 @@ there is none</td>
 <td><code>3</code></td>
 </tr>
 <tr class="odd">
+<td><code>expand.batch_size</code></td>
+<td>Number of IDs expanded at a time; <code>NA</code> chooses batches of
+about one million expanded rows, <code>Inf</code> expands every ID at
+once</td>
+<td>Numeric</td>
+<td><code>5000</code></td>
+</tr>
+<tr class="even">
 <td><code>expand.only</code></td>
 <td>Return the expanded dataset and skip analysis</td>
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>followup.class</code></td>
 <td>Whether to expand followup values to an indicator matrix</td>
 <td>Logical</td>
 <td><code>FALSE</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>followup.include</code></td>
 <td>Whether to include <code>followup</code> and
 <code>followup_squared</code> in outcome models</td>
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>followup.max</code></td>
 <td>Maximum value of followup per trial</td>
 <td>Numeric</td>
 <td><code>60</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>followup.min</code></td>
 <td>Minimum value of followup per trial</td>
 <td>Numeric</td>
 <td><code>0</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>followup.spline</code></td>
 <td>Whether to format followup values to a spline</td>
 <td>Logical</td>
 <td><code>FALSE</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>followup.spline.df</code></td>
 <td>Degrees of freedom passed to <code><a href="https://rdrr.io/r/splines/ns.html" class="external-link">splines::ns()</a></code> when
 <code>followup.spline = TRUE</code>
@@ -242,38 +250,38 @@ there is none</td>
 <td>Integer</td>
 <td><code>4L</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>hazard</code></td>
 <td>Whether to estimate the hazard ratio</td>
 <td>Logical</td>
 <td><code>FALSE</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>km.curves</code></td>
 <td>Whether to estimate Kaplan-Meier survival curves and data</td>
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>multinomial</code></td>
 <td>Whether to expect more than 2 treatment types</td>
 <td>Logical</td>
 <td><code>FALSE</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>ncores</code></td>
 <td>Number of cores to use in parallel multisession</td>
 <td>Integer</td>
 <td><code>8L</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>nthreads</code></td>
 <td>Number of threads to use for <strong>data.table</strong>
 manipulations</td>
 <td>Integer</td>
 <td><code>16L</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>parallel</code></td>
 <td>Whether the bootstrap resamples should be run in parallel (no effect
 unless <code>bootstrap = TRUE</code>); the previous <code>future</code>
@@ -281,7 +289,7 @@ plan is restored on exit</td>
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>risk.times</code></td>
 <td>Follow-up times (in follow-up units) at which to report risk
 difference and risk ratio when <code>km.curves = TRUE</code>; each is
@@ -290,69 +298,74 @@ always included (<code>NA</code> reports only the final time)</td>
 <td>Numeric vector</td>
 <td><code>c(36, 120)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>seed</code></td>
 <td>Starting seed for random number generators</td>
 <td>Integer</td>
 <td><code>1636</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>selection.first_trial</code></td>
 <td>Selects only the first eligible trial in the expanded dataset</td>
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>selection.prob</code></td>
-<td>Subsample of total IDs to select</td>
-<td>Numeric double [0, 1]</td>
+<td>Proportion of the trials starting on the first level of
+<code>treat.level</code> to keep when
+<code>selection.random = TRUE</code>
+</td>
+<td>Numeric double (0, 1]</td>
 <td><code>0.8</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>selection.random</code></td>
-<td>Whether to randomly select IDs with replacement to run analysis</td>
+<td>Whether to randomly subsample, without replacement, the trials
+starting on the first level of <code>treat.level</code> (e.g. the
+untreated), keeping all other trials</td>
 <td>Logical</td>
 <td><code>FALSE</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>subgroup</code></td>
 <td>Column name for subgroup analysis</td>
 <td>Character</td>
 <td><code>"sex"</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>survival.max</code></td>
 <td>Maximum value for Risk/Survival curves</td>
 <td>Numeric double</td>
 <td><code>60</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>trial.include</code></td>
 <td>Whether to include <code>trial</code> and <code>trial_squared</code>
 in outcome models</td>
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>treat.level</code></td>
 <td>Treatment levels to compare</td>
 <td>List</td>
 <td><code>c(0, 1)</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>visit</code></td>
 <td>Column name for visit indicator</td>
 <td>Character</td>
 <td><code>"visit"</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>visit.denominator</code></td>
 <td>Visit denominator covariates to the right hand side of a formula
 object</td>
 <td>Character</td>
 <td><code>"X1+X2"</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>visit.numerator</code></td>
 <td>Visit numerator covariates to the right hand side of a formula
 object</td>
@@ -451,13 +464,20 @@ are eligible for weight models</td>
 <td><code>TRUE</code></td>
 </tr>
 <tr class="even">
+<td><code>weight.stabilized</code></td>
+<td>Use stabilized IP weights; <code>FALSE</code> fits no numerator
+models, giving unstabilized treatment weights</td>
+<td>Logical</td>
+<td><code>TRUE</code></td>
+</tr>
+<tr class="odd">
 <td><code>weight.spline</code></td>
 <td>Whether the default weight models should model time with a natural
 cubic spline rather than a quadratic</td>
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>weight.spline.df</code></td>
 <td>Degrees of freedom passed to <code><a href="https://rdrr.io/r/splines/ns.html" class="external-link">splines::ns()</a></code> when
 <code>weight.spline = TRUE</code>
@@ -465,13 +485,13 @@ cubic spline rather than a quadratic</td>
 <td>Integer</td>
 <td><code>4L</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>weight.upper</code></td>
 <td>Upper truncation for weight values</td>
 <td>Numeric double</td>
 <td><code>10.0</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>weighted</code></td>
 <td>Whether the analysis should be weighted</td>
 <td>Logical</td>
