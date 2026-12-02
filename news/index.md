@@ -2,6 +2,8 @@
 
 ## SEQTaRget v1.4.6
 
+CRAN release: 2026-12-01
+
 - Fix the competing event cumulative incidence (`compevent` with
   `km.curves = TRUE`), which multiplied the outcome probability in each
   interval by the event-free survival through the end of that interval
