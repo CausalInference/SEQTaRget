@@ -5,7 +5,7 @@
 #' @importFrom survival finegray coxph Surv coxph.fit agreg.fit coxph.control
 
 internal.hazard <- function(model, params, cache, label = NA) {
-  event <- firstEvent <- outcomeProb <- ce <- ceProb <- trial <- NULL
+  event <- NULL
   # A subgroup's model is applied to that subgroup's own members
   DT <- subgroup_rows(params@DT, params, label)
   tx_bas <- paste0(params@treatment, params@indicator.baseline)
@@ -21,45 +21,42 @@ internal.hazard <- function(model, params, cache, label = NA) {
     # is copied into every arm below
     sel_w <- selection_weight(data[[tx_bas]], params)
     if (!is.null(sel_w)) trials[, sel_w := sel_w]
-    trials <- trials[, .SD[1], by = c(params@id, "trial")
-                     ][rep(seq_len(.N), each = params@followup.max + 1)
-                       ][, "followup" := seq_len(.N) - 1L, by = c(params@id, "trial")
-                         ][, paste0("followup", params@indicator.squared) := get("followup")^2]
+    n_fup <- as.integer(params@followup.max) + 1L
+    trials <- unique(trials, by = c(params@id, "trial"))
+    n_tr <- nrow(trials)
+    trials <- trials[rep(seq_len(n_tr), each = n_fup)
+                     ][, "followup" := rep(seq_len(n_fup) - 1L, times = n_tr)
+                       ][, paste0("followup", params@indicator.squared) := get("followup")^2]
 
-    # Pre-allocate output list instead of concatenating with c()
+    # Rows are ordered by trial then follow-up, so each simulated draw is a
+    # matrix with one column per trial; each trial ends at its first event
     out_list <- vector("list", length(params@treat.level))
-
     for (i in seq_along(params@treat.level)) {
-      # fcoalesce(outcomeProb, 0.5): rbinom() errors on an NA success
-      # probability, so guard the draw against any NA predicted outcome
-      # probability. An NA is not expected from a converged outcome model;
-      # 0.5 is an arbitrary neutral fallback so a stray NA cannot abort the
-      # whole hazard simulation.
-      out_list[[i]] <- copy(trials)[, eval(tx_bas) := params@treat.level[[i]]
-                                    ][, "outcomeProb" := inline.pred(model, newdata = .SD, params, type = "outcome", cache = cache)
-                                      ][, "outcome" := rbinom(.N, 1, fcoalesce(outcomeProb, 0.5))]
-
+      set(trials, j = tx_bas, value = params@treat.level[[i]])
+      # fcoalesce(): rbinom() errors on an NA success probability
+      p <- inline.pred(model, newdata = trials, params, type = "outcome", cache = cache)
+      outcome <- rbinom(n_tr * n_fup, 1, fcoalesce(p, 0.5))
+      stop_at <- outcome == 1
       if (!is.na(params@compevent)) {
-        out_list[[i]][, "ceProb" := inline.pred(ce.model, newdata = .SD, params, case = "surv", cache = cache)
-                      ][, "ce" := rbinom(.N, 1, ceProb)
-                        ][, "firstEvent" := { m <- match(TRUE, outcome == 1 | ce == 1); if (is.na(m)) .N else m }, by = c(params@id, "trial")]
-      } else out_list[[i]][, "firstEvent" := { m <- match(TRUE, outcome == 1); if (is.na(m)) .N else m }, by = c(params@id, "trial")]
+        ce <- rbinom(n_tr * n_fup, 1, inline.pred(ce.model, newdata = trials, params, case = "surv", cache = cache))
+        stop_at <- stop_at | ce == 1
+      }
+      hit <- which(stop_at)
+      col <- (hit - 1L) %/% n_fup + 1L
+      first <- !duplicated(col)
+      last <- seq_len(n_tr) * n_fup
+      last[col[first]] <- hit[first]
+      event <- as.numeric(outcome[last] == 1)
+      if (!is.na(params@compevent)) event[ce[last] == 1] <- 2
+      out_list[[i]] <- data.table(followup = (last - 1L) %% n_fup, event = event, tx = params@treat.level[[i]])
+      if (!is.null(sel_w)) out_list[[i]][, sel_w := trials[["sel_w"]][last]]
     }
-
     rm(trials)
-    out <- rbindlist(out_list)
+    data <- rbindlist(out_list)
+    setnames(data, "tx", tx_bas)
+    data[, event := factor(event, levels = c(0, 1, 2))]
     rm(out_list)
-    keep_rows <- out[, .I[seq_len(firstEvent[1])], by = c(params@id, "trial", tx_bas)]$V1
-    data <- out[keep_rows
-               ][, .SD[.N], by = c(params@id, "trial", tx_bas)
-                 ][, firstEvent := NULL
-                   ][, event := 0
-                     ][outcome == 1, event := 1]
-    if (!is.na(params@compevent)) data <- data[ce == 1, event := 2][, ce := NULL]
-    
-    data <- data[, `:=` (outcome = NULL, event = factor(event, levels = c(0, 1, 2)))]
-    rm(out)
-    
+
     if (!is.na(params@compevent)) {
       # Fine-Gray subdistribution data, then a counting-process Cox fit via the
       # C fitter directly (agreg.fit) on a prebuilt design matrix, skipping the
