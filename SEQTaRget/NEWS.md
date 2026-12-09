@@ -1,3 +1,7 @@
+# SEQTaRget (development version)
+
+* Speed up the hazard ratio simulation (`hazard = TRUE`), about 2.5 times faster for a bootstrapped analysis of `SEQdata`. Estimates are unchanged.
+
 # SEQTaRget v1.4.6
 
 * Fix the competing event cumulative incidence (`compevent` with `km.curves = TRUE`), which multiplied the outcome probability in each interval by the event-free survival through the end of that interval rather than of the previous one (Young et al. 2020, Stat Med 39:1199-1236), and so was too low: with a competing event that never occurs it gave 0.804 at follow-up 60 in `SEQdata` against a risk of 0.837, where the two should be equal. In `SEQdata.LTFU` with `compevent = "LTFU"` the ITT cumulative incidences at follow-up 60 move from 0.0211 and 0.0233 to 0.0212 and 0.0234. Thanks to Chen-Yang Su (@chenyangsu, #177).
