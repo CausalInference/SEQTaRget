@@ -549,8 +549,8 @@ test_that("Hazard bootstrap with competing event", {
                       options = SEQopts(hazard = TRUE, compevent = "compevent",
                                         bootstrap = TRUE, bootstrap.nboot = 2))
   hr <- hazard_ratio(model)
-  expect_true("LCI" %in% names(hr))
-  expect_true("UCI" %in% names(hr))
+  expect_true(all(c("LCI", "UCI") %in% colnames(hr)))
+  expect_identical(rownames(hr), c("Fine-Gray", "Cause-specific"))
 })
 
 # ── SEQestimate.R: additional branches ──────────────────────────────────────

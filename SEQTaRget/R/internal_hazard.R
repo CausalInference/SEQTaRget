@@ -83,6 +83,12 @@ internal.hazard <- function(model, params, cache, label = NA) {
                           control = coxph.control(),
                           weights = if (is.null(sel_w)) hr.data[["fgwt"]] else hr.data[["fgwt"]] * hr.data[["sel_w"]],
                           method = "efron", rownames = NULL)
+      # Cause-specific: the competing event censors the outcome
+      x <- matrix(as.double(data[[tx_bas]]), ncol = 1L, dimnames = list(NULL, tx_bas))
+      cs <- coxph.fit(x, Surv(as.double(data[["followup"]]), data[["event"]] == 1), strata = NULL, offset = NULL,
+                      init = 0, control = coxph.control(), weights = if (is.null(sel_w)) NULL else data[["sel_w"]],
+                      method = "efron", rownames = NULL)
+      return(unname(c(hr.res$coefficients, cs$coefficients)))
     } else {
       # Univariate Cox: build the one-column design matrix and call the C fitter
       # directly, skipping the model.frame/model.matrix rebuild that coxph()
@@ -93,11 +99,21 @@ internal.hazard <- function(model, params, cache, label = NA) {
                           control = coxph.control(), weights = if (is.null(sel_w)) NULL else data[["sel_w"]],
                           method = "efron", rownames = NULL)
     }
-    hr.res$coefficients  # Return log hazard ratio for bootstrap monitoring
+    unname(hr.res$coefficients)  # Return log hazard ratio for bootstrap monitoring
   }
+  # One log hazard ratio, or the Fine-Gray and cause-specific ones with a competing event
+  hr_table <- function(est, ci) {
+    out <- cbind(exp(est), ci)
+    colnames(out) <- c("Hazard ratio", "LCI", "UCI")
+    if (is.na(params@compevent)) return(out[1, ])
+    rownames(out) <- c("Fine-Gray", "Cause-specific")
+    out
+  }
+  k <- if (is.na(params@compevent)) 1L else 2L
+  na_out <- hr_table(rep(NA_real_, k), matrix(NA_real_, k, 2))
   set.seed(params@seed)
   full <- handler(DT, params, model[[1]]$model, model[[1]]$ce.model, cache)
-  if (is.na(full)) return(c(`Hazard ratio` = NA_real_, LCI = NA_real_, UCI = NA_real_))
+  if (all(is.na(full))) return(na_out)
 
   bootstrap <- if (params@bootstrap) {
     UIDs <- unique(params@DT[[params@id]])
@@ -136,13 +152,13 @@ internal.hazard <- function(model, params, cache, label = NA) {
       setDTthreads(1)
       on.exit(setDTthreads(old_threads), add = TRUE)
       out <- future_lapply(1:params@bootstrap.nboot, function(x) {
-        if (is.null(model[[x + 1]])) return(NA_real_)
+        if (is.null(model[[x + 1]])) return(rep(NA_real_, k))
         RMDT <- bootstrap_hazard_sample(DT, params, UIDs, lnID)
         handler(RMDT, params, model[[x + 1]]$model, model[[x + 1]]$ce.model, cache)
       }, future.seed = if (length(params@seed) > 1) params@seed[1] else params@seed)
     } else {
       out <- lapply(1:params@bootstrap.nboot, function(x) {
-        if (is.null(model[[x + 1]])) return(NA_real_)
+        if (is.null(model[[x + 1]])) return(rep(NA_real_, k))
         set.seed(params@seed + x)
         RMDT <- bootstrap_hazard_sample(DT, params, UIDs, lnID)
         handler(RMDT, params, model[[x + 1]]$model, model[[x + 1]]$ce.model, cache)
@@ -150,23 +166,21 @@ internal.hazard <- function(model, params, cache, label = NA) {
     }
   }
   if (params@bootstrap) {
-    bootstrap <- unlist(bootstrap)  # log hazard ratios from bootstrap samples
-    bootstrap <- rescale_boot(bootstrap, full, params)
-    if (all(is.na(bootstrap))) return(c(`Hazard ratio` = NA_real_, LCI = NA_real_, UCI = NA_real_))
-    
+    bootstrap <- do.call(rbind, bootstrap)  # log hazard ratios, one row per bootstrap sample
+    bootstrap <- rescale_boot(bootstrap, matrix(full, nrow(bootstrap), k, byrow = TRUE), params)
+    if (all(is.na(bootstrap))) return(na_out)
+
     # Calculate CI on log scale, then exponentiate
-    if (params@bootstrap.CI_method == "se") {
-      z <- qnorm(1 - (1 - params@bootstrap.CI)/2)
-      se <- sd(bootstrap, na.rm = TRUE)
-      ci <- exp(sort(c(full + z*se, full - z*se), decreasing = FALSE))
-    } else ci <- exp(quantile(bootstrap, 
-                              probs = c((1 - params@bootstrap.CI)/2, 
-                                        1 - (1 - params@bootstrap.CI)/2), na.rm = TRUE))
+    ci <- t(vapply(seq_len(k), function(j) {
+      b <- bootstrap[, j]
+      if (params@bootstrap.CI_method == "se") {
+        z <- qnorm(1 - (1 - params@bootstrap.CI)/2)
+        se <- sd(b, na.rm = TRUE)
+        exp(sort(c(full[j] + z*se, full[j] - z*se), decreasing = FALSE))
+      } else unname(exp(quantile(b, probs = c((1 - params@bootstrap.CI)/2, 1 - (1 - params@bootstrap.CI)/2), na.rm = TRUE)))
+    }, numeric(2)))
   } else {
-    ci <- c(NA_real_, NA_real_)
+    ci <- matrix(NA_real_, k, 2)
   }
-  
-  out <- c(exp(full), ci)  # Exponentiate log HR to get HR
-  names(out) <- c("Hazard ratio", "LCI", "UCI")
-  return(out)
+  hr_table(full, ci)
 }

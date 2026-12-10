@@ -46,7 +46,9 @@ test_that("With no competing events the cumulative incidence equals the risk", {
 test_that("The competing event models are kept for hazard ratios and every bootstrap", {
   skip_on_cran()
   model <- ce_run(hazard = TRUE, bootstrap = TRUE, bootstrap.nboot = 2, seed = 1)
-  expect_true(is.finite(model@hazard[[1]][["Hazard ratio"]]))
+  hr <- hazard_ratio(model)
+  expect_identical(dimnames(hr), list(c("Fine-Gray", "Cause-specific"), c("Hazard ratio", "LCI", "UCI")))
+  expect_true(all(is.finite(hr)))
   ce <- compevent(model)
   expect_length(ce, 3)
   expect_true(all(vapply(ce, function(m) is.finite(coef(m)[["followup"]]), logical(1))))
@@ -107,4 +109,14 @@ test_that("compevent.model is validated", {
                                              list("N", "L", "P"), list("sex"), method = "ITT", verbose = FALSE,
                                              options = SEQopts(compevent.model = "multinomial")),
                                   "'compevent.model' has no effect"))
+})
+
+test_that("With no competing events the Fine-Gray and cause-specific hazard ratios agree", {
+  skip_on_cran()
+  data <- copy(SEQdata)[, ce_zero := 0L]
+  model <- suppressWarnings(SEQuential(data, "ID", "time", "eligible", "tx_init", "outcome",
+                                       list("N", "L", "P"), list("sex"), method = "ITT", verbose = FALSE,
+                                       options = SEQopts(hazard = TRUE, compevent = "ce_zero", seed = 1)))
+  hr <- hazard_ratio(model)
+  expect_equal(hr["Fine-Gray", "Hazard ratio"], hr["Cause-specific", "Hazard ratio"], tolerance = 1e-6)
 })

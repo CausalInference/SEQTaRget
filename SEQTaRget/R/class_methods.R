@@ -149,7 +149,7 @@ setMethod("show", "SEQoutput", function(object) {
     cat("Hazard ============================================================\n")
     for (i in seq_along(hazard)) {
       if (!is.na(params@subgroup)) cat("For subgroup:", names(hazard)[[i]], "\n")
-      cat("Hazard Ratio: ", hazard[[i]], "\n")
+      if (is.matrix(hazard[[i]])) print(hazard[[i]]) else cat("Hazard Ratio: ", hazard[[i]], "\n")
     }
   }
   
@@ -417,7 +417,7 @@ risk_comparison <- function(object) {
 #' 
 #' @param object SEQoutput object
 #' @importFrom methods is slot
-#' @returns A named vector of hazard ratios, or a named list of vectors when subgroups are specified
+#' @returns A named vector of the hazard ratio and its CI, or a named list of these when subgroups are specified. With a competing event, a matrix with a row for the Fine-Gray (subdistribution) and the cause-specific hazard ratio
 #' @export
 hazard_ratio <- function(object) {
   if (!is(object, "SEQoutput")) stop("Object is not of class SEQoutput")
