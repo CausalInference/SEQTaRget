@@ -1,6 +1,7 @@
 # SEQTaRget (development version)
 
 * Speed up the hazard ratio simulation (`hazard = TRUE`), about 2.5 times faster for a bootstrapped analysis of `SEQdata`. Estimates are unchanged.
+* Skip the design matrix scan on predictions unless the linear predictor is non-finite.
 
 # SEQTaRget v1.4.6
 
