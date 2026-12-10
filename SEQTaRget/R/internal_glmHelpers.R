@@ -42,6 +42,8 @@ predict_model <- function(model, X, type = "response") {
   # Aliased coefficients drop out of the prediction, as in predict.glm(); fastglm's
   # predict() instead returns NA wherever an aliased column is non-zero
   eta <- drop(as.matrix(X) %*% alias_to_zero(coef(model)))
+  # A missing or infinite term makes eta non-finite, so X is only scanned then
+  if (!is.finite(sum(eta))) check_design(X)
   if (type == "response") model$family$linkinv(eta) else eta
 }
 
@@ -99,8 +101,7 @@ inline.pred <- function(model, newdata, params, type = NULL, case = "default", m
       factor_cols <- if (params@followup.class && is_outcome_pred && "followup" %in% cached$cols)
         list(followup = 0L:max(params@DT$followup, na.rm = TRUE)) else NULL
       X <- fast_model_matrix(cached$formula, newdata, cached$cols, is_simple = cached$is_simple, factor_cols = factor_cols)
-      check_design(X)
-      pred <- if (!multi) predict_model(model, X, "response") else multinomial.predict(model, X, target)
+      pred <- if (!multi) predict_model(model, X, "response") else { check_design(X); multinomial.predict(model, X, target) }
       return(pred)
     }
   }
@@ -136,9 +137,8 @@ inline.pred <- function(model, newdata, params, type = NULL, case = "default", m
     pred_data[, followup := factor(followup, levels = fup_levels)]
   }
   X <- design_matrix(as.formula(paste0("~", covs)), pred_data)
-  check_design(X)
 
-  pred <- if (!multi) predict_model(model, X, "response") else multinomial.predict(model, X, target)
+  pred <- if (!multi) predict_model(model, X, "response") else { check_design(X); multinomial.predict(model, X, target) }
   return(pred)
 }
 

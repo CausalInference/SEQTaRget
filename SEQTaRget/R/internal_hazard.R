@@ -33,9 +33,10 @@ internal.hazard <- function(model, params, cache, label = NA) {
     out_list <- vector("list", length(params@treat.level))
     for (i in seq_along(params@treat.level)) {
       set(trials, j = tx_bas, value = params@treat.level[[i]])
-      # fcoalesce(): rbinom() errors on an NA success probability
+      # rbinom() errors on an NA success probability
       p <- inline.pred(model, newdata = trials, params, type = "outcome", cache = cache)
-      outcome <- rbinom(n_tr * n_fup, 1, fcoalesce(p, 0.5))
+      if (anyNA(p)) p[is.na(p)] <- 0.5
+      outcome <- rbinom(n_tr * n_fup, 1, p)
       stop_at <- outcome == 1
       if (!is.na(params@compevent)) {
         ce <- rbinom(n_tr * n_fup, 1, inline.pred(ce.model, newdata = trials, params, case = "surv", cache = cache))
