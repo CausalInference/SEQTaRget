@@ -1,5 +1,6 @@
 # SEQTaRget (development version)
 
+* With a competing event, `hazard_ratio()` now returns a matrix with the cause-specific hazard ratio, which treats the competing event as censoring, in a second row below the Fine-Gray (subdistribution) hazard ratio. Both are fit to the same simulated data and bootstrap resamples.
 * New `compevent.model` option in `SEQopts()`. `"multinomial"` models the outcome and competing event with a multinomial pooled logistic model (none / outcome / competing event, fit as two baseline-category logits), the discrete-time analogue of the Aalen-Johansen estimator, for the cumulative incidence and the hazard ratio simulation. The default, `"binomial"`, keeps the separate pooled logistic models.
 * New `fastglm.control` option in `SEQopts()`: a named list of further arguments passed to `fastglm::fastglm()`, e.g. `list(maxit = 25L)` to cap the number of iterations.
 * Speed up the hazard ratio simulation (`hazard = TRUE`), about 2.5 times faster for a bootstrapped analysis of `SEQdata`. Estimates are unchanged.
