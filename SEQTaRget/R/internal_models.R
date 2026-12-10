@@ -24,6 +24,16 @@ internal.model <- function(data, params, start = NULL) {
         weight <- data[weight < params@weight.lower, weight := params@weight.lower
                        ][weight > params@weight.upper, weight := params@weight.upper][['weight']]
       }
+    if (!is.na(params@compevent) && params@compevent.model == "multinomial") {
+      # Baseline-category logits for none / outcome / competing event, each fit
+      # against "none"; a row with both events counts as the competing event
+      d <- data[[params@compevent]] == 1
+      fit <- function(rows, yy, s) fit_glm(X[rows, , drop = FALSE], yy[rows], family = quasibinomial(),
+                                          weights = weight[rows], params = params, start = s)
+      model <- fit(!d, y, start$outcome)
+      ce.model <- fit(d | y != 1, as.numeric(d), start$compevent)
+      return(list(model = model, ce.model = ce.model))
+    }
     model <- fit_glm(X, y, family = quasibinomial(), weights = weight, params = params, start = start$outcome)
     # The competing event model is fit on the outcome model's rows, covariates
     # and weights, and enters the cumulative incidence and the hazard ratio

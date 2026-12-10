@@ -31,6 +31,7 @@ data.table::setDTthreads(2)
 | `bootstrap.nboot` | Number of bootstraps to run in addition to the full model | Integer | `100L` |
 | `bootstrap.sample` | Subsample of data to use when bootstrapping | Numeric double [0, 1] | `0.8` |
 | `compevent` | Column name for competing event variable | Character | `"death"` |
+| `compevent.model` | Model for the outcome and competing event: `"binomial"`, a pooled logistic model for each, or `"multinomial"`, a multinomial pooled logistic model for the three-level event | Character | `"multinomial"` |
 | `covariates` | If provided, forces covariates for outcome models | Character | `"X1+X2*X3+X4"` |
 | `data.return` | Whether to return expanded data as output | Logical | `TRUE` |
 | `end_of_fup` | Estimate an outcome measured at a single follow-up time as a weighted per-arm average, instead of fitting a survival outcome model. Incompatible with `km.curves`, `hazard`, `compevent` and the dose-response method | Logical | `TRUE` |

@@ -10,6 +10,7 @@
 #' @param cense.eligible String: column name for indicator column defining which rows to use for censoring model
 #' @param cense.numerator String: censoring numerator covariates to the right hand side of a formula object
 #' @param compevent String: column name for competing event indicator
+#' @param compevent.model String: how the outcome and competing event are modelled when `compevent` is set. `"binomial"` (default) fits a pooled logistic model for each event on the same rows; `"multinomial"` fits a multinomial pooled logistic model for the three-level event (none, outcome, competing event), the discrete-time analogue of Aalen-Johansen, as two baseline-category logits. A row with both events counts as a competing event
 #' @param covariates String: covariates to the right hand side of a formula object
 #' @param data.return Logical: whether to return the expanded dataframe with weighting information, default is `FALSE`
 #' @param denominator String or character vector: denominator covariates to the right hand side of a formula object. A single string fits the same model in every treatment arm. A vector with one formula per \code{treat.level} (in \code{treat.level} order) fits a separate denominator model, with its own covariates, in each arm; this is only supported for post-expansion weights (\code{weight.preexpansion = FALSE})
@@ -78,7 +79,7 @@
 #' @import data.table
 SEQopts <- function(bootstrap = FALSE, bootstrap.nboot = 100, bootstrap.sample = 0.8, bootstrap.CI = 0.95, bootstrap.CI_method = "se",
                     cense = NA, cense.denominator = NA, cense.eligible = NA, cense.numerator = NA,
-                    compevent = NA, covariates = NA, data.return = FALSE, denominator = NA,
+                    compevent = NA, compevent.model = "binomial", covariates = NA, data.return = FALSE, denominator = NA,
                     deviation = FALSE, deviation.col = NA, deviation.conditions = c(NA, NA), deviation.excused = FALSE, deviation.excused_cols = c(NA, NA),
                     end_of_fup = FALSE, end_of_fup.time = NA, end_of_fup.type = "binary", end_of_fup.window = 0,
                     excused = FALSE, excused.cols = c(NA, NA), expand.batch_size = NA, expand.only = FALSE, fastglm.control = NULL, fastglm.method = 2L,
@@ -168,6 +169,7 @@ SEQopts <- function(bootstrap = FALSE, bootstrap.nboot = 100, bootstrap.sample =
   cense <- as.character(cense)
   cense.eligible <- as.character(cense.eligible)
   compevent <- as.character(compevent)
+  compevent.model <- match.arg(compevent.model, c("binomial", "multinomial"))
   treat.level <- as.list(treat.level)
   visit <- as.character(visit)
   
@@ -284,6 +286,7 @@ SEQopts <- function(bootstrap = FALSE, bootstrap.nboot = 100, bootstrap.sample =
       excused = excused,
       cense = cense,
       compevent = compevent,
+      compevent.model = compevent.model,
       cense.eligible = cense.eligible,
       excused.cols = excused.cols,
       km.curves = km.curves,

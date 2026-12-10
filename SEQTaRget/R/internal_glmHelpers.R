@@ -66,10 +66,11 @@ alias_to_zero <- function(coefs) {
 #' @param multi multinomial flag
 #' @param target target level for multinomial
 #' @param cache optional formula cache from init_formula_cache
+#' @param link return the linear predictor rather than the probability
 #'
 #' @keywords internal
 
-inline.pred <- function(model, newdata, params, type = NULL, case = "default", multi = FALSE, target = NULL, cache = NULL) {
+inline.pred <- function(model, newdata, params, type = NULL, case = "default", multi = FALSE, target = NULL, cache = NULL, link = FALSE) {
   is_outcome_pred <- case == "surv" || identical(type, "outcome")
   # Use cache if provided, otherwise fall back to parsing
   if (!is.null(cache)) {
@@ -100,7 +101,7 @@ inline.pred <- function(model, newdata, params, type = NULL, case = "default", m
       factor_cols <- if (params@followup.class && is_outcome_pred && "followup" %in% cached$cols)
         list(followup = 0L:max(params@DT$followup, na.rm = TRUE)) else NULL
       X <- fast_model_matrix(cached$formula, newdata, cached$cols, is_simple = cached$is_simple, factor_cols = factor_cols)
-      pred <- if (!multi) predict_model(model, X, "response") else { check_design(X); multinomial.predict(model, X, target) }
+      pred <- if (!multi) predict_model(model, X, if (link) "link" else "response") else { check_design(X); multinomial.predict(model, X, target) }
       return(pred)
     }
   }
@@ -137,7 +138,7 @@ inline.pred <- function(model, newdata, params, type = NULL, case = "default", m
   }
   X <- design_matrix(as.formula(paste0("~", covs)), pred_data)
 
-  pred <- if (!multi) predict_model(model, X, "response") else { check_design(X); multinomial.predict(model, X, target) }
+  pred <- if (!multi) predict_model(model, X, if (link) "link" else "response") else { check_design(X); multinomial.predict(model, X, target) }
   return(pred)
 }
 

@@ -33,14 +33,25 @@ internal.hazard <- function(model, params, cache, label = NA) {
     out_list <- vector("list", length(params@treat.level))
     for (i in seq_along(params@treat.level)) {
       set(trials, j = tx_bas, value = params@treat.level[[i]])
-      # rbinom() errors on an NA success probability
-      p <- inline.pred(model, newdata = trials, params, type = "outcome", cache = cache)
-      if (anyNA(p)) p[is.na(p)] <- 0.5
-      outcome <- rbinom(n_tr * n_fup, 1, p)
-      stop_at <- outcome == 1
-      if (!is.na(params@compevent)) {
-        ce <- rbinom(n_tr * n_fup, 1, inline.pred(ce.model, newdata = trials, params, case = "surv", cache = cache))
-        stop_at <- stop_at | ce == 1
+      if (!is.na(params@compevent) && params@compevent.model == "multinomial") {
+        # One three-category draw per row: outcome, competing event or neither
+        h <- softmax_hazards(inline.pred(model, newdata = trials, params, type = "outcome", cache = cache, link = TRUE),
+                             inline.pred(ce.model, newdata = trials, params, case = "surv", cache = cache, link = TRUE))
+        u <- runif(n_tr * n_fup)
+        outcome <- as.integer(u < h$outcome)
+        ce <- as.integer(!outcome & u < h$outcome + h$compevent)
+        stop_at <- outcome == 1 | ce == 1
+        rm(h, u)
+      } else {
+        # rbinom() errors on an NA success probability
+        p <- inline.pred(model, newdata = trials, params, type = "outcome", cache = cache)
+        if (anyNA(p)) p[is.na(p)] <- 0.5
+        outcome <- rbinom(n_tr * n_fup, 1, p)
+        stop_at <- outcome == 1
+        if (!is.na(params@compevent)) {
+          ce <- rbinom(n_tr * n_fup, 1, inline.pred(ce.model, newdata = trials, params, case = "surv", cache = cache))
+          stop_at <- stop_at | ce == 1
+        }
       }
       hit <- which(stop_at)
       col <- (hit - 1L) %/% n_fup + 1L

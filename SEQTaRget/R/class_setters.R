@@ -46,6 +46,7 @@ parameter.setter <- function(data, DT,
     cense = opts@cense,
     hazard = opts@hazard,
     compevent = opts@compevent,
+    compevent.model = opts@compevent.model,
     cense.eligible = opts@cense.eligible,
     excused.cols = opts@excused.cols,
     covariates = opts@covariates,
@@ -161,6 +162,9 @@ parameter.simplifier <- function(params) {
     params@LTFU <- TRUE
     params@weighted <- TRUE
   }
+
+  if (params@compevent.model != "binomial" && is.na(params@compevent))
+    warning("'compevent.model' has no effect without 'compevent'")
 
   if (!params@weight.stabilized && (!params@weighted || params@method == "ITT"))
     warning("'weight.stabilized = FALSE' only affects the treatment weights of a weighted, non-ITT analysis and has no effect here")

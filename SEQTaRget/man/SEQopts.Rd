@@ -15,6 +15,7 @@ SEQopts(
   cense.eligible = NA,
   cense.numerator = NA,
   compevent = NA,
+  compevent.model = "binomial",
   covariates = NA,
   data.return = FALSE,
   denominator = NA,
@@ -99,6 +100,8 @@ SEQopts(
 \item{cense.numerator}{String: censoring numerator covariates to the right hand side of a formula object}
 
 \item{compevent}{String: column name for competing event indicator}
+
+\item{compevent.model}{String: how the outcome and competing event are modelled when \code{compevent} is set. \code{"binomial"} (default) fits a pooled logistic model for each event on the same rows; \code{"multinomial"} fits a multinomial pooled logistic model for the three-level event (none, outcome, competing event), the discrete-time analogue of Aalen-Johansen, as two baseline-category logits. A row with both events counts as a competing event}
 
 \item{covariates}{String: covariates to the right hand side of a formula object}
 
