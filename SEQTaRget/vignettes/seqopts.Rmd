@@ -112,6 +112,7 @@ These are internal options that change output name of covariates or the decompos
 
 | Option Name | Description | Input Type | Example |
 |------------|-------------------------------------|------------|------------|
+| `fastglm.control` | Named list of further arguments passed to `fastglm::fastglm()` | List | `list(maxit = 25L)` |
 | `fastglm.method` | Method for decomposition by fastglm | Integer | `3L` |
 | `glm.package` | Package to use for fitting GLMs | Character | either `"fastglm"` (default) or `"parglm"` |
 | `indicator.baseline` | Identifier for baseline variables | Character | `"_bas"` |

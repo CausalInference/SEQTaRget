@@ -14,11 +14,10 @@ fit_glm <- function(X, y, family, weights = NULL, params, start = NULL) {
   # A warm start from a rank-deficient fit has NA for its aliased coefficients
   if (!is.null(start)) start <- alias_to_zero(start)
   if (params@glm.package == "fastglm") {
-    if (is.null(weights)) {
-      fastglm(X, y, family = family, method = params@fastglm.method, start = start)
-    } else {
-      fastglm(X, y, family = family, weights = weights, method = params@fastglm.method, start = start)
-    }
+    # Symbols, not values, so the call stored in the fit stays small
+    args <- list(quote(X), quote(y), family = quote(family), method = params@fastglm.method, start = quote(start))
+    if (!is.null(weights)) args$weights <- quote(weights)
+    do.call(fastglm, c(args, params@fastglm.control))
   } else {
     # parglm does not support quasi-likelihood families; substitute the
     # equivalent standard family (coefficients are identical, only dispersion differs)

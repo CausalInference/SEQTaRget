@@ -1,5 +1,6 @@
 # SEQTaRget (development version)
 
+* New `fastglm.control` option in `SEQopts()`: a named list of further arguments passed to `fastglm::fastglm()`, e.g. `list(maxit = 25L)` to cap the number of iterations.
 * Speed up the hazard ratio simulation (`hazard = TRUE`), about 2.5 times faster for a bootstrapped analysis of `SEQdata`. Estimates are unchanged.
 * Skip the design matrix scan on predictions unless the linear predictor is non-finite.
 

@@ -26,6 +26,7 @@
 #' @param expand.only Logical: if `TRUE`, [SEQuential()] returns the expanded `data.table` immediately after expansion and skips weighting, outcome modelling and survival/risk steps. Useful when you only need the expanded dataset (e.g. to inspect or store separately). Default is `FALSE`
 #' @param excused Logical: in the case of censoring, whether there is an excused condition, default is `FALSE`
 #' @param excused.cols List: column names for treatment switch excuses, one per \code{treat.level} in the same order; column i excuses a switch away from \code{treat.level[[i]]} (e.g. \code{excusedZero = 1} excuses a switch from 0 to 1)
+#' @param fastglm.control List: named list of further arguments passed to [fastglm::fastglm()], e.g. `list(maxit = 25L, tol = 1e-7)`, default is `NULL`. Ignored when `glm.package = "parglm"`
 #' @param fastglm.method Integer: decomposition method for fastglm (`0L`-column-pivoted QR, `1L`-unpivoted QR, `2L`-LLT Cholesky, `3L`-LDLT Cholesky, `4L`-full-pivoted QR, `5L`-Bidiagonal Divide and Conquer SVD), default is `2L`
 #' @param followup.class Logical: treat followup as a class, e.g. expands every time to it's own indicator column, default is `FALSE`
 #' @param followup.include Logical: whether or not to include 'followup' and 'followup_squared' in the outcome model, default is `TRUE`
@@ -80,7 +81,7 @@ SEQopts <- function(bootstrap = FALSE, bootstrap.nboot = 100, bootstrap.sample =
                     compevent = NA, covariates = NA, data.return = FALSE, denominator = NA,
                     deviation = FALSE, deviation.col = NA, deviation.conditions = c(NA, NA), deviation.excused = FALSE, deviation.excused_cols = c(NA, NA),
                     end_of_fup = FALSE, end_of_fup.time = NA, end_of_fup.type = "binary", end_of_fup.window = 0,
-                    excused = FALSE, excused.cols = c(NA, NA), expand.batch_size = NA, expand.only = FALSE, fastglm.method = 2L,
+                    excused = FALSE, excused.cols = c(NA, NA), expand.batch_size = NA, expand.only = FALSE, fastglm.control = NULL, fastglm.method = 2L,
                     followup.class = FALSE, followup.include = TRUE, followup.max = Inf, followup.min = 0, followup.spline = FALSE, followup.spline.df = 4L,
                     glm.package = "fastglm",
                     hazard = FALSE, indicator.baseline = "_bas", indicator.squared = "_sq",
@@ -175,6 +176,13 @@ SEQopts <- function(bootstrap = FALSE, bootstrap.nboot = 100, bootstrap.sample =
 
   fastglm.method <- as.integer(fastglm.method)
   if (!fastglm.method %in% 0L:5L) stop("'fastglm.method' must be one of 0 (column-pivoted QR), 1 (unpivoted QR), 2 (LLT Cholesky), 3 (LDLT Cholesky), 4 (full-pivoted QR), or 5 (Bidiagonal Divide and Conquer SVD)")
+
+  reserved <- c("x", "y", "family", "weights", "start", "method")
+  if (!is.null(fastglm.control) && (!is.list(fastglm.control) || is.null(names(fastglm.control)) || any(names(fastglm.control) == "")))
+    stop("'fastglm.control' must be NULL or a named list of arguments to fastglm::fastglm()")
+  if (any(names(fastglm.control) %in% reserved))
+    stop("'fastglm.control' cannot set ", paste(intersect(names(fastglm.control), reserved), collapse = ", "),
+         "; use 'fastglm.method' for the decomposition method")
 
   glm.package <- as.character(glm.package)
   if (!glm.package %in% c("fastglm", "parglm"))
@@ -284,6 +292,7 @@ SEQopts <- function(bootstrap = FALSE, bootstrap.nboot = 100, bootstrap.sample =
       denominator = denominator,
       indicator.baseline = indicator.baseline,
       indicator.squared = indicator.squared,
+      fastglm.control = fastglm.control,
       fastglm.method = fastglm.method,
       glm.package = glm.package,
       parglm.control = parglm.control,
