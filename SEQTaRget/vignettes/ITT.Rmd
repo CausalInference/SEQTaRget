@@ -131,7 +131,9 @@ model <- SEQuential(data, id.col = "ID",
                           options = options)
 
 km_curve(model, plot.type = "risk")
+# one row per treatment arm (A); Risk is the cumulative incidence of the outcome
 risk_data(model)
+# the two rows compare the arms both ways round (inc_0 vs inc_1 and inc_1 vs inc_0)
 risk_comparison(model)
 ```
 
