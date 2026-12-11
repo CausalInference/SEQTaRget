@@ -12,7 +12,8 @@ inline.pred(
   case = "default",
   multi = FALSE,
   target = NULL,
-  cache = NULL
+  cache = NULL,
+  link = FALSE
 )
 }
 \arguments{
@@ -31,6 +32,8 @@ inline.pred(
 \item{target}{target level for multinomial}
 
 \item{cache}{optional formula cache from init_formula_cache}
+
+\item{link}{return the linear predictor rather than the probability}
 }
 \description{
 Helper Function to inline predict a fastglm object

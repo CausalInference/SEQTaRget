@@ -15,6 +15,7 @@ SEQopts(
   cense.eligible = NA,
   cense.numerator = NA,
   compevent = NA,
+  compevent.model = "binomial",
   covariates = NA,
   data.return = FALSE,
   denominator = NA,
@@ -31,6 +32,7 @@ SEQopts(
   excused.cols = c(NA, NA),
   expand.batch_size = NA,
   expand.only = FALSE,
+  fastglm.control = NULL,
   fastglm.method = 2L,
   followup.class = FALSE,
   followup.include = TRUE,
@@ -99,6 +101,8 @@ SEQopts(
 
 \item{compevent}{String: column name for competing event indicator}
 
+\item{compevent.model}{String: how the outcome and competing event are modelled when \code{compevent} is set. \code{"binomial"} (default) fits a pooled logistic model for each event on the same rows; \code{"multinomial"} fits a multinomial pooled logistic model for the three-level event (none, outcome, competing event), the discrete-time analogue of Aalen-Johansen, as two baseline-category logits. A row with both events counts as a competing event}
+
 \item{covariates}{String: covariates to the right hand side of a formula object}
 
 \item{data.return}{Logical: whether to return the expanded dataframe with weighting information, default is \code{FALSE}}
@@ -130,6 +134,8 @@ SEQopts(
 \item{expand.batch_size}{Integer: number of IDs expanded at a time. The expansion works one batch of IDs at a time and stacks the results, which gives the same expanded data while keeping the memory used by the expansion to that of one batch. \code{Inf} expands every ID at once. Default \code{NA} chooses batches of about one million expanded rows}
 
 \item{expand.only}{Logical: if \code{TRUE}, \code{\link[=SEQuential]{SEQuential()}} returns the expanded \code{data.table} immediately after expansion and skips weighting, outcome modelling and survival/risk steps. Useful when you only need the expanded dataset (e.g. to inspect or store separately). Default is \code{FALSE}}
+
+\item{fastglm.control}{List: named list of further arguments passed to \code{\link[fastglm:fastglm]{fastglm::fastglm()}}, e.g. \code{list(maxit = 25L, tol = 1e-7)}, default is \code{NULL}. Ignored when \code{glm.package = "parglm"}}
 
 \item{fastglm.method}{Integer: decomposition method for fastglm (\code{0L}-column-pivoted QR, \code{1L}-unpivoted QR, \code{2L}-LLT Cholesky, \code{3L}-LDLT Cholesky, \code{4L}-full-pivoted QR, \code{5L}-Bidiagonal Divide and Conquer SVD), default is \code{2L}}
 

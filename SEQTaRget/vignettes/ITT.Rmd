@@ -80,7 +80,6 @@ risk_data(model)
 risk_comparison(model)
 ```
 
-
 ## ITT with 5 bootstrap samples and competing events
 
 ```{r}
@@ -107,8 +106,39 @@ risk_data(model)
 risk_comparison(model)
 ```
 
+## ITT with 5 bootstrap samples and competing events, multinomial model
+
+By default the outcome and competing event each have their own pooled logistic model. With `compevent.model = "multinomial"` they are instead modelled together with a multinomial pooled logistic model for the three-level event (none, outcome, competing event).
+
+```{r}
+options <- SEQopts(km.curves = TRUE,
+                   bootstrap = TRUE,
+                   seed = 1636,
+                   bootstrap.nboot = 5,
+                   compevent = "LTFU",
+                   # model the outcome and competing event together
+                   compevent.model = "multinomial")
+
+data <- SEQdata.LTFU
+model <- SEQuential(data, id.col = "ID",
+                          time.col = "time",
+                          eligible.col = "eligible",
+                          treatment.col = "tx_init",
+                          outcome.col = "outcome",
+                          time_varying.cols = c("N", "L", "P"),
+                          fixed.cols = "sex",
+                          method = "ITT",
+                          options = options)
+
+km_curve(model, plot.type = "risk")
+# one row per treatment arm (A); Risk is the cumulative incidence of the outcome
+risk_data(model)
+# the two rows compare the arms both ways round (inc_0 vs inc_1 and inc_1 vs inc_0)
+risk_comparison(model)
+```
 
 ## ITT hazard ratio with 5 bootstrap samples and competing events
+
 ```{r}
 options <- SEQopts(# km.curves must be set to FALSE to turn on hazard 
                    # ratio creation
@@ -135,7 +165,37 @@ model <- SEQuential(data, id.col = "ID",
 hazard_ratio(model)
 ```
 
+## ITT hazard ratio with 5 bootstrap samples and competing events, multinomial model
+
+With a competing event, `hazard_ratio()` reports two hazard ratios, both fit to the same simulated data: the Fine-Gray (subdistribution) hazard ratio, which keeps people who had the competing event in the risk set, and the cause-specific hazard ratio, which treats the competing event as censoring. Here the outcome and competing event are modelled with the multinomial model.
+
+```{r}
+options <- SEQopts(km.curves = FALSE,
+                   hazard = TRUE,
+                   bootstrap = TRUE,
+                   seed = 1636,
+                   bootstrap.nboot = 5,
+                   compevent = "LTFU",
+                   # model the outcome and competing event together
+                   compevent.model = "multinomial")
+
+data <- SEQdata.LTFU
+model <- SEQuential(data, id.col = "ID",
+                          time.col = "time",
+                          eligible.col = "eligible",
+                          treatment.col = "tx_init",
+                          outcome.col = "outcome",
+                          time_varying.cols = c("N", "L", "P"),
+                          fixed.cols = "sex",
+                          method = "ITT",
+                          options = options)
+
+# rows: Fine-Gray and cause-specific hazard ratios
+hazard_ratio(model)
+```
+
 ## ITT with 5 bootstrap samples and competing events in subgroups defined by sex
+
 ```{r}
 options <- SEQopts(km.curves = TRUE,               
                    bootstrap = TRUE,                

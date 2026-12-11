@@ -549,8 +549,8 @@ test_that("Hazard bootstrap with competing event", {
                       options = SEQopts(hazard = TRUE, compevent = "compevent",
                                         bootstrap = TRUE, bootstrap.nboot = 2))
   hr <- hazard_ratio(model)
-  expect_true("LCI" %in% names(hr))
-  expect_true("UCI" %in% names(hr))
+  expect_true(all(c("LCI", "UCI") %in% colnames(hr)))
+  expect_identical(rownames(hr), c("Fine-Gray", "Cause-specific"))
 })
 
 # ── SEQestimate.R: additional branches ──────────────────────────────────────
@@ -613,6 +613,9 @@ test_that("SEQopts errors on invalid parameters", {
   expect_error(SEQopts(nthreads = -1), "nthreads")
   expect_error(SEQopts(selection.prob = 2), "selection.prob")
   # fastglm (>= 0.1.1) supports decomposition methods 0-5 (0 is fastglm's own default)
+  expect_error(SEQopts(fastglm.control = "a"), "fastglm.control")
+  expect_error(SEQopts(fastglm.control = list(25)), "fastglm.control")
+  expect_error(SEQopts(fastglm.control = list(method = 0L)), "fastglm.method")
   expect_error(SEQopts(fastglm.method = 6), "fastglm.method")
   expect_error(SEQopts(fastglm.method = -1), "fastglm.method")
   for (m in 0:5) expect_s4_class(SEQopts(fastglm.method = m), "SEQopts")
@@ -620,4 +623,11 @@ test_that("SEQopts errors on invalid parameters", {
 
 test_that("SEQopts errors when followup.min >= followup.max", {
   expect_error(SEQopts(followup.min = 10, followup.max = 5), "followup.min")
+})
+
+test_that("fastglm.control arguments reach fastglm", {
+  fit <- function(...) suppressWarnings(SEQuential(data.table::copy(SEQdata), "ID", "time", "eligible", "tx_init", "outcome",
+                                                   list("N", "L", "P"), list("sex"), method = "ITT", options = SEQopts(...)))
+  expect_equal(fit(fastglm.control = list(maxit = 2L))@outcome.model[[1]][[1]]$iter, 2L)
+  expect_gt(fit()@outcome.model[[1]][[1]]$iter, 2L)
 })

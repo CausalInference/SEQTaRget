@@ -50,6 +50,17 @@ multinomial <- function(X, y, family = quasibinomial(), params) {
               baseline = baseline,
               levels = ylevels))
 }
+#' Hazards of the outcome and competing event from two baseline-category logits
+#'
+#' Softmax over none / outcome / competing event, shifted by the largest logit to avoid overflow
+#' @param eta_y,eta_d linear predictors of the outcome and competing event logits
+#' @keywords internal
+softmax_hazards <- function(eta_y, eta_d) {
+  m <- pmax(0, eta_y, eta_d)
+  e0 <- exp(-m); ey <- exp(eta_y - m); ed <- exp(eta_d - m)
+  list(outcome = ey / (e0 + ey + ed), compevent = ed / (e0 + ey + ed))
+}
+
 #' Helper to predict from the nested logistic
 #'
 #' @keywords internal

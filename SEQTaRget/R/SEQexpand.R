@@ -211,9 +211,14 @@ expand.batch <- function(DT, starts, followup.first, vars.time, vars.base, vars.
                   isExcused := ifelse(get(params@deviation.excused_cols[[i]]) == 1, 1, 0)]
             }
           }
-          out[!is.na(isExcused), excused_tmp := cumsum(isExcused), by = c(params@id, "trial")
-              ][(excused_tmp) > 0, switch := FALSE, by = c(params@id, "trial")
-                ][, excused_tmp := NULL]
+          # Once a switch is excused no later switch in the trial is censored, so the
+          # running count of excused switches is carried over every row, not only
+          # the rows where isExcused was set (the switch rows)
+          if ("isExcused" %in% names(out)) {
+            out[, excused_tmp := cumsum(fcoalesce(isExcused, 0)), by = c(params@id, "trial")
+                ][excused_tmp > 0, switch := FALSE
+                  ][, excused_tmp := NULL]
+          }
           if ("isExcused" %in% names(out)) out[, isExcused := NULL]
         }
       }  else {
@@ -232,9 +237,14 @@ expand.batch <- function(DT, starts, followup.first, vars.time, vars.base, vars.
             }
           }
           setorderv(out, c(params@id, "trial", "followup"))
-          out[!is.na(isExcused), excused_tmp := cumsum(isExcused), by = c(params@id, "trial")
-              ][(excused_tmp) > 0, switch := FALSE, by = c(params@id, "trial")
-                ][, excused_tmp := NULL]
+          # Once a switch is excused no later switch in the trial is censored, so the
+          # running count of excused switches is carried over every row, not only
+          # the rows where isExcused was set (the switch rows)
+          if ("isExcused" %in% names(out)) {
+            out[, excused_tmp := cumsum(fcoalesce(isExcused, 0)), by = c(params@id, "trial")
+                ][excused_tmp > 0, switch := FALSE
+                  ][, excused_tmp := NULL]
+          }
         } else {
           # Non-excused treatment lag switches
           out[, paste0("trial", params@indicator.squared) := trial^2

@@ -12,7 +12,7 @@
 #' @param options List: optional list of parameters from [SEQopts()]
 #' @param verbose Logical: if `TRUE`, cats progress to console, default is `TRUE`
 #'
-#' @importFrom stats lm rbinom
+#' @importFrom stats lm rbinom runif
 #' @import data.table
 #'
 #' @returns A list of (very rough) estimates for the time required for SEQuential containing:

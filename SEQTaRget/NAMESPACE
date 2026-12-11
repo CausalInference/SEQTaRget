@@ -49,6 +49,7 @@ importFrom(stats,
   quantile,
   quasibinomial,
   rbinom,
+  runif,
   sd,
   setNames
 )
