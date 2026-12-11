@@ -65,9 +65,11 @@ test_that("Multinomial Censoring Excused Pre-Expansion", {
   )
   expect_s4_class(model, "SEQoutput")
   
-  expected <- list(`(Intercept)` = -22.7452440354377, tx_init_bas1 = -3.15164233118434, 
-                   followup = 0.283660676554066, followup_sq = -0.0155694265158139, 
-                   trial = 1.30776853733775, trial_sq = -0.0241547435655976)
+  # A switch after an excused one is not censored, e.g. 1 -> 2 (excusedOne) -> 0,
+  # where level 2 has no excused column
+  expected <- list(`(Intercept)` = -22.38131730432, tx_init_bas1 = -3.05168399921,
+                   followup = 0.26898472520, followup_sq = -0.01594730924,
+                   trial = 1.27295170369, trial_sq = -0.02334802522)
   
   test <- as.list(coef(model@outcome.model[[1]][[1]]))
   expect_equal(test, expected, tolerance = 1e-2)
@@ -82,11 +84,12 @@ test_that("Multinomial Censoring Excused Post-Expansion", {
   )
   expect_s4_class(model, "SEQoutput")
   
-  expected <- list(`(Intercept)` = -10.6239272869291, tx_init_bas1 = -3.26856979015821, 
-                   followup = 0.256354773795435, followup_sq = -0.0153163896837283, 
-                   trial = 0.82482006213557, trial_sq = -0.0211651140139926, 
-                   sex = 17.7033661619674, N_bas = -0.00132280967051035, L_bas = 0.20645736977852, 
-                   P_bas = -3.36024555946141)
+  # A switch after an excused one is not censored, as in the pre-expansion test
+  expected <- list(`(Intercept)` = -17.5031755338204, tx_init_bas1 = -3.01763439415436,
+                   followup = 0.24444272557006, followup_sq = -0.0168459814273926,
+                   trial = 0.899486308278611, trial_sq = -0.0207378941110953,
+                   sex = 17.3824719445766, N_bas = -0.0158421472548972, L_bas = 0.203591702339597,
+                   P_bas = -2.45204740494923)
   
   test <- as.list(coef(model@outcome.model[[1]][[1]]))
   expect_equal(test, expected, tolerance = 1e-2)

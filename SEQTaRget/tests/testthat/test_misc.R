@@ -451,6 +451,22 @@ test_that("Each excused column excuses switches away from its own treatment leve
   expect_lt(one[2], none[2])
 })
 
+test_that("No switch after an excused switch is censored, even back to an arm with no excused column", {
+  skip_on_cran()
+  model <- suppressWarnings(SEQuential(data.table::copy(SEQdata), "ID", "time", "eligible", "tx_init", "outcome",
+                                       list("N", "L", "P"), list("sex"), method = "censoring", verbose = FALSE,
+                                       options = SEQopts(excused = TRUE, excused.cols = c(NA, "excusedOne"),
+                                                         data.return = TRUE)))
+  DT <- SEQ_data(model)[order(ID, trial, followup)]
+  DT[, tx := as.integer(as.character(tx_init))]
+  DT[, lag := shift(tx, fill = tx[1]), by = .(ID, trial)]
+  # Stopping treatment while excusedOne = 1 is excused; count the excused stops so far
+  DT[, excused_before := cumsum(lag == 1L & tx == 0L & excusedOne == 1), by = .(ID, trial)]
+  # Some people restart treatment after an excused stop, and none of them is censored
+  expect_gt(DT[excused_before > 0 & lag == 0L & tx == 1L, .N], 0L)
+  expect_equal(DT[excused_before > 0, sum(censored)], 0)
+})
+
 test_that("Bootstrap results are matched to subgroups by name when a resample misses a subgroup", {
   skip_on_cran()
   data <- data.table::copy(SEQdata)
