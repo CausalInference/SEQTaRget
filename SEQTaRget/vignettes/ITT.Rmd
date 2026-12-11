@@ -107,6 +107,34 @@ risk_data(model)
 risk_comparison(model)
 ```
 
+## ITT with 5 bootstrap samples and competing events, multinomial model
+
+By default the outcome and competing event each have their own pooled logistic model. With `compevent.model = "multinomial"` they are instead modelled together with a multinomial pooled logistic model for the three-level event (none, outcome, competing event).
+
+```{r}
+options <- SEQopts(km.curves = TRUE,
+                   bootstrap = TRUE,
+                   seed = 1636,
+                   bootstrap.nboot = 5,
+                   compevent = "LTFU",
+                   # model the outcome and competing event together
+                   compevent.model = "multinomial")
+
+data <- SEQdata.LTFU
+model <- SEQuential(data, id.col = "ID",
+                          time.col = "time",
+                          eligible.col = "eligible",
+                          treatment.col = "tx_init",
+                          outcome.col = "outcome",
+                          time_varying.cols = c("N", "L", "P"),
+                          fixed.cols = "sex",
+                          method = "ITT",
+                          options = options)
+
+km_curve(model, plot.type = "risk")
+risk_data(model)
+risk_comparison(model)
+```
 
 ## ITT hazard ratio with 5 bootstrap samples and competing events
 ```{r}
