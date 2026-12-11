@@ -80,7 +80,6 @@ risk_data(model)
 risk_comparison(model)
 ```
 
-
 ## ITT with 5 bootstrap samples and competing events
 
 ```{r}
@@ -137,6 +136,7 @@ risk_comparison(model)
 ```
 
 ## ITT hazard ratio with 5 bootstrap samples and competing events
+
 ```{r}
 options <- SEQopts(# km.curves must be set to FALSE to turn on hazard 
                    # ratio creation
@@ -164,6 +164,7 @@ hazard_ratio(model)
 ```
 
 ## ITT with 5 bootstrap samples and competing events in subgroups defined by sex
+
 ```{r}
 options <- SEQopts(km.curves = TRUE,               
                    bootstrap = TRUE,                
