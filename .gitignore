@@ -56,3 +56,6 @@ SEQTaRget/docs
 *.html
 .Rproj.user
 .positai
+
+# Default graphics device output from non-interactive R sessions
+Rplots.pdf
