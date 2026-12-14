@@ -276,6 +276,11 @@ formula_vars <- function(x) {
   unique(unlist(lapply(x, function(s) all.vars(stats::as.formula(paste0("~", s))))))
 }
 
+#' Name of the expanded-data column holding the follow-up excuse of the i-th treatment level
+#'
+#' @keywords internal
+excused_followup_col <- function(i) paste0("excused.followup_", i)
+
 equalizer <- function(list, levels) {
   if (length(list) < length(levels)) list <- c(list, rep(NA, length(levels) - length(list)))
   return(list)

@@ -30,6 +30,7 @@ SEQopts(
   end_of_fup.window = 0,
   excused = FALSE,
   excused.cols = c(NA, NA),
+  excused.followup = c(NA, NA),
   expand.batch_size = NA,
   expand.only = FALSE,
   fastglm.control = NULL,
@@ -130,6 +131,8 @@ SEQopts(
 \item{excused}{Logical: in the case of censoring, whether there is an excused condition, default is \code{FALSE}}
 
 \item{excused.cols}{List: column names for treatment switch excuses, one per \code{treat.level} in the same order; column i excuses a switch away from \code{treat.level[[i]]} (e.g. \code{excusedZero = 1} excuses a switch from 0 to 1)}
+
+\item{excused.followup}{Numeric: follow-up times, one per \code{treat.level} in the same order; a switch away from \code{treat.level[[i]]} is excused from follow-up \code{excused.followup[i]} onwards, e.g. \code{c(NA, 6)} excuses stopping treatment from 6 periods after starting. \code{NA} (default) sets no follow-up excuse for that level. Combines with \code{excused.cols}, needs \code{method = "censoring"} and, when weighted, \code{weight.preexpansion = FALSE}}
 
 \item{expand.batch_size}{Integer: number of IDs expanded at a time. The expansion works one batch of IDs at a time and stacks the results, which gives the same expanded data while keeping the memory used by the expansion to that of one batch. \code{Inf} expands every ID at once. Default \code{NA} chooses batches of about one million expanded rows}
 

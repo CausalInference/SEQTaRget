@@ -106,6 +106,7 @@ All of these can be changed after `SEQuential()` has finished analysis - if you 
 |--------------|-------------------------------|--------------|--------------|
 | `excused` | When censoring, whether there is an excused condition | Logical | `TRUE` |
 | `excused.cols` | List of column names for treatment switch excuses | List | `list("excuse1", "excuse2")` |
+| `excused.followup` | Follow-up time from which a switch away from each treatment level is excused; needs post-expansion weights | Numeric | `c(NA, 6)` |
 
 ### Internal Options
 
