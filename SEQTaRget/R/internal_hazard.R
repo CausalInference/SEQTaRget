@@ -5,7 +5,7 @@
 #' @importFrom survival finegray coxph Surv coxph.fit agreg.fit coxph.control
 
 internal.hazard <- function(model, params, cache, label = NA) {
-  event <- firstEvent <- outcomeProb <- ce <- ceProb <- trial <- NULL
+  event <- NULL
   # A subgroup's model is applied to that subgroup's own members
   DT <- subgroup_rows(params@DT, params, label)
   tx_bas <- paste0(params@treatment, params@indicator.baseline)
@@ -21,45 +21,54 @@ internal.hazard <- function(model, params, cache, label = NA) {
     # is copied into every arm below
     sel_w <- selection_weight(data[[tx_bas]], params)
     if (!is.null(sel_w)) trials[, sel_w := sel_w]
-    trials <- trials[, .SD[1], by = c(params@id, "trial")
-                     ][rep(seq_len(.N), each = params@followup.max + 1)
-                       ][, "followup" := seq_len(.N) - 1L, by = c(params@id, "trial")
-                         ][, paste0("followup", params@indicator.squared) := get("followup")^2]
+    n_fup <- as.integer(params@followup.max) + 1L
+    trials <- unique(trials, by = c(params@id, "trial"))
+    n_tr <- nrow(trials)
+    trials <- trials[rep(seq_len(n_tr), each = n_fup)
+                     ][, "followup" := rep(seq_len(n_fup) - 1L, times = n_tr)
+                       ][, paste0("followup", params@indicator.squared) := get("followup")^2]
 
-    # Pre-allocate output list instead of concatenating with c()
+    # Rows are ordered by trial then follow-up, so each simulated draw is a
+    # matrix with one column per trial; each trial ends at its first event
     out_list <- vector("list", length(params@treat.level))
-
     for (i in seq_along(params@treat.level)) {
-      # fcoalesce(outcomeProb, 0.5): rbinom() errors on an NA success
-      # probability, so guard the draw against any NA predicted outcome
-      # probability. An NA is not expected from a converged outcome model;
-      # 0.5 is an arbitrary neutral fallback so a stray NA cannot abort the
-      # whole hazard simulation.
-      out_list[[i]] <- copy(trials)[, eval(tx_bas) := params@treat.level[[i]]
-                                    ][, "outcomeProb" := inline.pred(model, newdata = .SD, params, type = "outcome", cache = cache)
-                                      ][, "outcome" := rbinom(.N, 1, fcoalesce(outcomeProb, 0.5))]
-
-      if (!is.na(params@compevent)) {
-        out_list[[i]][, "ceProb" := inline.pred(ce.model, newdata = .SD, params, case = "surv", cache = cache)
-                      ][, "ce" := rbinom(.N, 1, ceProb)
-                        ][, "firstEvent" := { m <- match(TRUE, outcome == 1 | ce == 1); if (is.na(m)) .N else m }, by = c(params@id, "trial")]
-      } else out_list[[i]][, "firstEvent" := { m <- match(TRUE, outcome == 1); if (is.na(m)) .N else m }, by = c(params@id, "trial")]
+      set(trials, j = tx_bas, value = params@treat.level[[i]])
+      if (!is.na(params@compevent) && params@compevent.model == "multinomial") {
+        # One three-category draw per row: outcome, competing event or neither
+        h <- softmax_hazards(inline.pred(model, newdata = trials, params, type = "outcome", cache = cache, link = TRUE),
+                             inline.pred(ce.model, newdata = trials, params, case = "surv", cache = cache, link = TRUE))
+        u <- runif(n_tr * n_fup)
+        outcome <- as.integer(u < h$outcome)
+        ce <- as.integer(!outcome & u < h$outcome + h$compevent)
+        stop_at <- outcome == 1 | ce == 1
+        rm(h, u)
+      } else {
+        # rbinom() errors on an NA success probability
+        p <- inline.pred(model, newdata = trials, params, type = "outcome", cache = cache)
+        if (anyNA(p)) p[is.na(p)] <- 0.5
+        outcome <- rbinom(n_tr * n_fup, 1, p)
+        stop_at <- outcome == 1
+        if (!is.na(params@compevent)) {
+          ce <- rbinom(n_tr * n_fup, 1, inline.pred(ce.model, newdata = trials, params, case = "surv", cache = cache))
+          stop_at <- stop_at | ce == 1
+        }
+      }
+      hit <- which(stop_at)
+      col <- (hit - 1L) %/% n_fup + 1L
+      first <- !duplicated(col)
+      last <- seq_len(n_tr) * n_fup
+      last[col[first]] <- hit[first]
+      event <- as.numeric(outcome[last] == 1)
+      if (!is.na(params@compevent)) event[ce[last] == 1] <- 2
+      out_list[[i]] <- data.table(followup = (last - 1L) %% n_fup, event = event, tx = params@treat.level[[i]])
+      if (!is.null(sel_w)) out_list[[i]][, sel_w := trials[["sel_w"]][last]]
     }
-
     rm(trials)
-    out <- rbindlist(out_list)
+    data <- rbindlist(out_list)
+    setnames(data, "tx", tx_bas)
+    data[, event := factor(event, levels = c(0, 1, 2))]
     rm(out_list)
-    keep_rows <- out[, .I[seq_len(firstEvent[1])], by = c(params@id, "trial", tx_bas)]$V1
-    data <- out[keep_rows
-               ][, .SD[.N], by = c(params@id, "trial", tx_bas)
-                 ][, firstEvent := NULL
-                   ][, event := 0
-                     ][outcome == 1, event := 1]
-    if (!is.na(params@compevent)) data <- data[ce == 1, event := 2][, ce := NULL]
-    
-    data <- data[, `:=` (outcome = NULL, event = factor(event, levels = c(0, 1, 2)))]
-    rm(out)
-    
+
     if (!is.na(params@compevent)) {
       # Fine-Gray subdistribution data, then a counting-process Cox fit via the
       # C fitter directly (agreg.fit) on a prebuilt design matrix, skipping the
@@ -74,6 +83,12 @@ internal.hazard <- function(model, params, cache, label = NA) {
                           control = coxph.control(),
                           weights = if (is.null(sel_w)) hr.data[["fgwt"]] else hr.data[["fgwt"]] * hr.data[["sel_w"]],
                           method = "efron", rownames = NULL)
+      # Cause-specific: the competing event censors the outcome
+      x <- matrix(as.double(data[[tx_bas]]), ncol = 1L, dimnames = list(NULL, tx_bas))
+      cs <- coxph.fit(x, Surv(as.double(data[["followup"]]), data[["event"]] == 1), strata = NULL, offset = NULL,
+                      init = 0, control = coxph.control(), weights = if (is.null(sel_w)) NULL else data[["sel_w"]],
+                      method = "efron", rownames = NULL)
+      return(unname(c(hr.res$coefficients, cs$coefficients)))
     } else {
       # Univariate Cox: build the one-column design matrix and call the C fitter
       # directly, skipping the model.frame/model.matrix rebuild that coxph()
@@ -84,11 +99,21 @@ internal.hazard <- function(model, params, cache, label = NA) {
                           control = coxph.control(), weights = if (is.null(sel_w)) NULL else data[["sel_w"]],
                           method = "efron", rownames = NULL)
     }
-    hr.res$coefficients  # Return log hazard ratio for bootstrap monitoring
+    unname(hr.res$coefficients)  # Return log hazard ratio for bootstrap monitoring
   }
+  # One log hazard ratio, or the Fine-Gray and cause-specific ones with a competing event
+  hr_table <- function(est, ci) {
+    out <- cbind(exp(est), ci)
+    colnames(out) <- c("Hazard ratio", "LCI", "UCI")
+    if (is.na(params@compevent)) return(out[1, ])
+    rownames(out) <- c("Fine-Gray", "Cause-specific")
+    out
+  }
+  k <- if (is.na(params@compevent)) 1L else 2L
+  na_out <- hr_table(rep(NA_real_, k), matrix(NA_real_, k, 2))
   set.seed(params@seed)
   full <- handler(DT, params, model[[1]]$model, model[[1]]$ce.model, cache)
-  if (is.na(full)) return(c(`Hazard ratio` = NA_real_, LCI = NA_real_, UCI = NA_real_))
+  if (all(is.na(full))) return(na_out)
 
   bootstrap <- if (params@bootstrap) {
     UIDs <- unique(params@DT[[params@id]])
@@ -127,13 +152,13 @@ internal.hazard <- function(model, params, cache, label = NA) {
       setDTthreads(1)
       on.exit(setDTthreads(old_threads), add = TRUE)
       out <- future_lapply(1:params@bootstrap.nboot, function(x) {
-        if (is.null(model[[x + 1]])) return(NA_real_)
+        if (is.null(model[[x + 1]])) return(rep(NA_real_, k))
         RMDT <- bootstrap_hazard_sample(DT, params, UIDs, lnID)
         handler(RMDT, params, model[[x + 1]]$model, model[[x + 1]]$ce.model, cache)
       }, future.seed = if (length(params@seed) > 1) params@seed[1] else params@seed)
     } else {
       out <- lapply(1:params@bootstrap.nboot, function(x) {
-        if (is.null(model[[x + 1]])) return(NA_real_)
+        if (is.null(model[[x + 1]])) return(rep(NA_real_, k))
         set.seed(params@seed + x)
         RMDT <- bootstrap_hazard_sample(DT, params, UIDs, lnID)
         handler(RMDT, params, model[[x + 1]]$model, model[[x + 1]]$ce.model, cache)
@@ -141,23 +166,21 @@ internal.hazard <- function(model, params, cache, label = NA) {
     }
   }
   if (params@bootstrap) {
-    bootstrap <- unlist(bootstrap)  # log hazard ratios from bootstrap samples
-    bootstrap <- rescale_boot(bootstrap, full, params)
-    if (all(is.na(bootstrap))) return(c(`Hazard ratio` = NA_real_, LCI = NA_real_, UCI = NA_real_))
-    
+    bootstrap <- do.call(rbind, bootstrap)  # log hazard ratios, one row per bootstrap sample
+    bootstrap <- rescale_boot(bootstrap, matrix(full, nrow(bootstrap), k, byrow = TRUE), params)
+    if (all(is.na(bootstrap))) return(na_out)
+
     # Calculate CI on log scale, then exponentiate
-    if (params@bootstrap.CI_method == "se") {
-      z <- qnorm(1 - (1 - params@bootstrap.CI)/2)
-      se <- sd(bootstrap, na.rm = TRUE)
-      ci <- exp(sort(c(full + z*se, full - z*se), decreasing = FALSE))
-    } else ci <- exp(quantile(bootstrap, 
-                              probs = c((1 - params@bootstrap.CI)/2, 
-                                        1 - (1 - params@bootstrap.CI)/2), na.rm = TRUE))
+    ci <- t(vapply(seq_len(k), function(j) {
+      b <- bootstrap[, j]
+      if (params@bootstrap.CI_method == "se") {
+        z <- qnorm(1 - (1 - params@bootstrap.CI)/2)
+        se <- sd(b, na.rm = TRUE)
+        exp(sort(c(full[j] + z*se, full[j] - z*se), decreasing = FALSE))
+      } else unname(exp(quantile(b, probs = c((1 - params@bootstrap.CI)/2, 1 - (1 - params@bootstrap.CI)/2), na.rm = TRUE)))
+    }, numeric(2)))
   } else {
-    ci <- c(NA_real_, NA_real_)
+    ci <- matrix(NA_real_, k, 2)
   }
-  
-  out <- c(exp(full), ci)  # Exponentiate log HR to get HR
-  names(out) <- c("Hazard ratio", "LCI", "UCI")
-  return(out)
+  hr_table(full, ci)
 }

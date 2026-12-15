@@ -264,6 +264,11 @@ SEQuential <- function(data, id.col, time.col, eligible.col, treatment.col, outc
   if (params@verbose) cat("\nExpanding Data...\n")
   if (params@multinomial) params@data[!get(params@treatment) %in% params@treat.level, eval(params@eligible) := 0]
   params@DT <- factorize(SEQexpand(params), params)
+  # The weights and analysis read a follow-up excuse from the column the expansion built
+  if (params@method == "censoring" && !params@expand.only) {
+    fup <- which(!is.na(params@excused.followup))
+    params@excused.cols[fup] <- as.list(excused_followup_col(fup))
+  }
   params@data <- factorize(params@data, params)
   
   if (params@verbose) cat("\nExpansion Successful\n")

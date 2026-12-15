@@ -200,6 +200,36 @@ risk_data(model)
 risk_comparison(model)
 ```
 
+## Per-protocol, censoring, weights in post-expanded data, stopping treatment excused after a minimum time on it (i.e. a dynamic intervention)
+
+Here the strategies are "never start treatment" and "start treatment and stay on it for at least 6 periods". Trials start when treatment starts, so follow-up in a treated trial is time on treatment. `excused.followup = c(NA, 6)` excuses stopping treatment from follow-up 6 onwards, so only a stop before then is censored. `NA` leaves starting treatment in the untreated arm censored as before.
+
+```{r fig.alt="Risk plot by treatment group."}
+options <- SEQopts(km.curves = TRUE,
+                   weighted = TRUE,
+                   # follow-up only exists after expansion
+                   weight.preexpansion = FALSE,
+                   excused = TRUE,
+                   # excuse stopping treatment from follow-up 6 onwards
+                   excused.followup = c(NA, 6),
+                   treat.level = c(0, 1),
+                   weight.p99 = TRUE)
+data <- SEQdata
+model <- SEQuential(data,
+                    id.col = "ID",
+                    time.col = "time",
+                    eligible.col = "eligible",
+                    treatment.col = "tx_init",
+                    outcome.col = "outcome",
+                    time_varying.cols = c("N", "L", "P"),
+                    fixed.cols = "sex",
+                    method = "censoring",
+                    options = options)
+
+km_curve(model, plot.type = "risk")
+risk_comparison(model)
+```
+
 ## Per-protocol, censoring, weights in post-expanded data and no truncation, excused conditions for initiators and non-initiators (i.e. dynamic interventions) and a competing event
 
 ```{r fig.alt="Risk plot by treatment group."}

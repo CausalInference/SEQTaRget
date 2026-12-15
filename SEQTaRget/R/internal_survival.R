@@ -9,7 +9,7 @@ internal.survival <- function(params, outcome, label = NA) {
   # Variable pre-definition ===================================
     . <- variable <- NULL
     ce <- followup <- followup_sq <- se <- trial <- NULL
-    row_id <- surv_accum <- ce_accum <- inc_accum <- p_surv <- p_ce <- NULL
+    row_id <- surv_accum <- ce_accum <- inc_accum <- p_surv <- p_ce <- p_inc <- p_free <- NULL
     value <- i.value <- NULL
     tx_bas <- paste0(params@treatment, params@indicator.baseline)
 
@@ -63,11 +63,23 @@ internal.survival <- function(params, outcome, label = NA) {
         pred_all[, surv_accum := cumprod(1 - p_surv), by = row_id]
 
         if (!is.na(params@compevent)) {
-          pred_all[, p_ce := inline.pred(ce.model, newdata = pred_all, params, case = "surv", cache = cache)]
+          # p_ce is the hazard of the competing event and p_inc that of the outcome
+          # with no competing event first; p_free is staying free of both
+          if (params@compevent.model == "multinomial") {
+            # surv above is still the outcome-only survival: plogis(eta_Y) = h_Y / (1 - h_D)
+            h <- softmax_hazards(inline.pred(model, newdata = pred_all, params, case = "surv", cache = cache, link = TRUE),
+                                 inline.pred(ce.model, newdata = pred_all, params, case = "surv", cache = cache, link = TRUE))
+            pred_all[, `:=`(p_inc = h$outcome, p_ce = h$compevent)]
+            pred_all[, p_free := 1 - p_inc - p_ce]
+            rm(h)
+          } else {
+            pred_all[, p_ce := inline.pred(ce.model, newdata = pred_all, params, case = "surv", cache = cache)]
+            pred_all[, `:=`(p_inc = p_surv * (1 - p_ce), p_free = (1 - p_surv) * (1 - p_ce))]
+          }
           # An outcome in interval k needs the subject free of both events through
           # interval k - 1, so the event-free survival is lagged by one interval
-          pred_all[, ce_accum := shift(cumprod((1 - p_surv) * (1 - p_ce)), fill = 1), by = row_id]
-          pred_all[, inc_accum := cumsum(p_surv * (1 - p_ce) * ce_accum), by = row_id]
+          pred_all[, ce_accum := shift(cumprod(p_free), fill = 1), by = row_id]
+          pred_all[, inc_accum := cumsum(p_inc * ce_accum), by = row_id]
           result_dt <- pred_all[, list(surv_mean = wmean(surv_accum, sel_w), inc_mean = wmean(inc_accum, sel_w)), by = followup]
           setnames(result_dt, c("surv_mean", "inc_mean"), c(surv, inc))
         } else {
@@ -75,7 +87,7 @@ internal.survival <- function(params, outcome, label = NA) {
           setnames(result_dt, "surv_mean", surv)
         }
         pred_all[, c("p_surv", "surv_accum") := NULL]  # Free intermediate columns before rm
-        if (!is.na(params@compevent)) pred_all[, c("p_ce", "ce_accum", "inc_accum") := NULL]
+        if (!is.na(params@compevent)) pred_all[, c("p_ce", "p_inc", "p_free", "ce_accum", "inc_accum") := NULL]
         rm(pred_all)
 
         fup0 <- data.table(followup = 0)[, (surv) := 1]

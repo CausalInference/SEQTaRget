@@ -211,9 +211,14 @@ expand.batch <- function(DT, starts, followup.first, vars.time, vars.base, vars.
                   isExcused := ifelse(get(params@deviation.excused_cols[[i]]) == 1, 1, 0)]
             }
           }
-          out[!is.na(isExcused), excused_tmp := cumsum(isExcused), by = c(params@id, "trial")
-              ][(excused_tmp) > 0, switch := FALSE, by = c(params@id, "trial")
-                ][, excused_tmp := NULL]
+          # Once a switch is excused no later switch in the trial is censored, so the
+          # running count of excused switches is carried over every row, not only
+          # the rows where isExcused was set (the switch rows)
+          if ("isExcused" %in% names(out)) {
+            out[, excused_tmp := cumsum(fcoalesce(isExcused, 0)), by = c(params@id, "trial")
+                ][excused_tmp > 0, switch := FALSE
+                  ][, excused_tmp := NULL]
+          }
           if ("isExcused" %in% names(out)) out[, isExcused := NULL]
         }
       }  else {
@@ -224,17 +229,31 @@ expand.batch <- function(DT, starts, followup.first, vars.time, vars.base, vars.
           # Excused treatment lag switches
           out[, switch := (get(params@treatment) != lag)]
           
-          # excused.cols[[i]] excuses a switch away from treat.level[[i]], as in the weight models
+          # excused.cols[[i]] excuses a switch away from treat.level[[i]], as in the weight models;
+          # excused.followup[i] adds an excuse from that follow-up on, as its own column
           for (i in seq_along(params@treat.level)) {
-            if (!is.na(params@excused.cols[[i]])) {
+            col <- params@excused.cols[[i]]
+            if (!is.na(params@excused.followup[[i]])) {
+              fup_col <- excused_followup_col(i)
+              excuse <- out$followup >= params@excused.followup[[i]]
+              if (!is.na(col)) excuse <- excuse | out[[col]] == 1
+              set(out, j = fup_col, value = as.integer(excuse))
+              col <- fup_col
+            }
+            if (!is.na(col)) {
               out[(switch) & 
-                    lag == params@treat.level[[i]], isExcused := ifelse(get(params@excused.cols[[i]]) == 1, 1, 0)]
+                    lag == params@treat.level[[i]], isExcused := ifelse(get(col) == 1, 1, 0)]
             }
           }
           setorderv(out, c(params@id, "trial", "followup"))
-          out[!is.na(isExcused), excused_tmp := cumsum(isExcused), by = c(params@id, "trial")
-              ][(excused_tmp) > 0, switch := FALSE, by = c(params@id, "trial")
-                ][, excused_tmp := NULL]
+          # Once a switch is excused no later switch in the trial is censored, so the
+          # running count of excused switches is carried over every row, not only
+          # the rows where isExcused was set (the switch rows)
+          if ("isExcused" %in% names(out)) {
+            out[, excused_tmp := cumsum(fcoalesce(isExcused, 0)), by = c(params@id, "trial")
+                ][excused_tmp > 0, switch := FALSE
+                  ][, excused_tmp := NULL]
+          }
         } else {
           # Non-excused treatment lag switches
           out[, paste0("trial", params@indicator.squared) := trial^2

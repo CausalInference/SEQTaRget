@@ -46,8 +46,10 @@ parameter.setter <- function(data, DT,
     cense = opts@cense,
     hazard = opts@hazard,
     compevent = opts@compevent,
+    compevent.model = opts@compevent.model,
     cense.eligible = opts@cense.eligible,
     excused.cols = opts@excused.cols,
+    excused.followup = opts@excused.followup,
     covariates = opts@covariates,
     numerator = opts@numerator,
     denominator = opts@denominator,
@@ -56,6 +58,7 @@ parameter.setter <- function(data, DT,
     km.curves = opts@km.curves,
     indicator.baseline = opts@indicator.baseline,
     indicator.squared = opts@indicator.squared,
+    fastglm.control = opts@fastglm.control,
     fastglm.method = opts@fastglm.method,
     glm.package = opts@glm.package,
     parglm.control = opts@parglm.control,
@@ -122,11 +125,21 @@ parameter.simplifier <- function(params) {
                               paste(bad, collapse = ", "))
   }
 
-  if (allNA(params@excused.cols) && params@excused && params@method == "censoring") {
+  has_excuse_fup <- any(!is.na(params@excused.followup))
+  if (has_excuse_fup) {
+    if (params@method != "censoring") stop("'excused.followup' needs method = \"censoring\"")
+    if (params@deviation) stop("'excused.followup' excuses treatment switches and cannot be combined with 'deviation'")
+    if (params@weighted && params@weight.preexpansion)
+      stop("'excused.followup' needs post-expansion weights (weight.preexpansion = FALSE), as follow-up only exists after expansion")
+    if (length(params@excused.followup) > length(params@treat.level))
+      stop("'excused.followup' has more values than 'treat.level'")
+  }
+  params@excused.followup <- as.numeric(equalizer(params@excused.followup, params@treat.level))
+  if (allNA(params@excused.cols) && !has_excuse_fup && params@excused && params@method == "censoring") {
     warning("No excused variables provided for excused censoring, automatically changed to excused = FALSE")
     params@excused <- FALSE
   }
-  if (!allNA(params@excused.cols) && !params@excused) {
+  if ((!allNA(params@excused.cols) || has_excuse_fup) && !params@excused) {
     warning("Excused variables given, but excused was set to FALSE, automatically changed to excused = TRUE")
     params@excused <- TRUE
   }
@@ -160,6 +173,9 @@ parameter.simplifier <- function(params) {
     params@LTFU <- TRUE
     params@weighted <- TRUE
   }
+
+  if (params@compevent.model != "binomial" && is.na(params@compevent))
+    warning("'compevent.model' has no effect without 'compevent'")
 
   if (!params@weight.stabilized && (!params@weighted || params@method == "ITT"))
     warning("'weight.stabilized = FALSE' only affects the treatment weights of a weighted, non-ITT analysis and has no effect here")
