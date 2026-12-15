@@ -221,8 +221,20 @@ model <- SEQuential(data, id.col = "ID",
 #> Moving forward with dose-response analysis
 #> Warning: Cholesky factorization is singular or ill-conditioned; the model was
 #> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> 
 #> Bootstrapping with 80% of 1,000 subjects (800 subjects, ~895,383 observations per resample) 5 times
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> Warning: Cholesky factorization is singular or ill-conditioned; the model was
 #> fit with pivoted QR (method = 0) instead.
 #> Warning: Cholesky factorization is singular or ill-conditioned; the model was
@@ -237,30 +249,6 @@ model <- SEQuential(data, id.col = "ID",
 #> dose-response model created successfully
 #> 
 #> Creating Survival curves
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
 #> 
 #> Completed
 
@@ -273,19 +261,19 @@ km_curve(model, plot.type = "risk")
 
 risk_data(model)
 #> Index: <Followup>
-#>           Method Followup      A  Risk 95% LCI 95% UCI    SE
-#>           <char>    <num> <char> <num>   <num>   <num> <num>
-#> 1: dose-response       60      0    NA      NA      NA    NA
-#> 2: dose-response       60      1    NA      NA      NA    NA
+#>           Method Followup      A        Risk 95% LCI    95% UCI          SE
+#>           <char>    <num> <char>       <num>   <num>      <num>       <num>
+#> 1: dose-response       60      0 0.007489485       0 0.03528195 0.014180091
+#> 2: dose-response       60      1 0.017202435       0 0.03481793 0.008987661
 risk_comparison(model)
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1         NA         NA         NA         NA
-#> 2:       60  inc_1  inc_0         NA         NA         NA         NA
-#>    Risk Difference RD 95% LCI RD 95% UCI RD SE
-#>              <num>      <num>      <num> <num>
-#> 1:              NA         NA         NA    NA
-#> 2:              NA         NA         NA    NA
+#> 1:       60  inc_0  inc_1  2.2968783  0.3152586  16.734357    1.01324
+#> 2:       60  inc_1  inc_0  0.4353735  0.0597573   3.171999    1.01324
+#>    Risk Difference  RD 95% LCI RD 95% UCI     RD SE
+#>              <num>       <num>      <num>     <num>
+#> 1:      0.00971295 -0.01186313 0.03128903 0.0110084
+#> 2:     -0.00971295 -0.03128903 0.01186313 0.0110084
 ```
 
 ## Dose-response hazard ratio with 5 bootstrap samples and competing events
@@ -339,8 +327,9 @@ model <- SEQuential(data, id.col = "ID",
 
 # retrieve hazard ratios
 hazard_ratio(model)
-#> Hazard ratio          LCI          UCI 
-#>    1.0922586    0.9843723    1.2119692
+#>                Hazard ratio      LCI      UCI
+#> Fine-Gray          1.092259 1.006041 1.185865
+#> Cause-specific     1.091588 1.002891 1.188130
 ```
 
 ## Dose-response with 5 bootstrap samples and competing events in subgroups defined by sex
@@ -389,8 +378,32 @@ model <- SEQuential(data, id.col = "ID",
 #> fit with pivoted QR (method = 0) instead.
 #> Warning: Cholesky factorization is singular or ill-conditioned; the model was
 #> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> 
 #> Bootstrapping with 80% of 1,000 subjects (800 subjects, ~895,383 observations per resample) 5 times
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
+#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
+#> fit with pivoted QR (method = 0) instead.
 #> Warning: Cholesky factorization is singular or ill-conditioned; the model was
 #> fit with pivoted QR (method = 0) instead.
 #> Warning: Cholesky factorization is singular or ill-conditioned; the model was
@@ -410,57 +423,9 @@ model <- SEQuential(data, id.col = "ID",
 #> 
 #> dose-response model created successfully
 #> 
-#> Creating Survival Curves for sex_0
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
+#> Creating Survival Curves for sex_0 
 #> 
-#> Creating Survival Curves for sex_1
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
+#> Creating Survival Curves for sex_1 
 #> 
 #> Completed
 
@@ -480,35 +445,35 @@ km_curve(model, plot.type = "risk")
 risk_data(model)
 #> $sex_0
 #> Index: <Followup>
-#>           Method Followup      A  Risk 95% LCI 95% UCI    SE
-#>           <char>    <num> <char> <num>   <num>   <num> <num>
-#> 1: dose-response       60      0    NA      NA      NA    NA
-#> 2: dose-response       60      1    NA      NA      NA    NA
+#>           Method Followup      A       Risk 95% LCI    95% UCI         SE
+#>           <char>    <num> <char>      <num>   <num>      <num>      <num>
+#> 1: dose-response       60      0 0.01044848       0 0.09268097 0.04195612
+#> 2: dose-response       60      1 0.02583822       0 0.06051715 0.01769366
 #> 
 #> $sex_1
 #> Index: <Followup>
-#>           Method Followup      A  Risk 95% LCI 95% UCI    SE
-#>           <char>    <num> <char> <num>   <num>   <num> <num>
-#> 1: dose-response       60      0    NA      NA      NA    NA
-#> 2: dose-response       60      1    NA      NA      NA    NA
+#>           Method Followup      A        Risk     95% LCI    95% UCI          SE
+#>           <char>    <num> <char>       <num>       <num>      <num>       <num>
+#> 1: dose-response       60      0 0.006472196 0.000000000 0.01316635 0.003415446
+#> 2: dose-response       60      1 0.013856994 0.002770533 0.02494346 0.005656462
 risk_comparison(model)
 #> $sex_0
-#>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
-#>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1         NA         NA         NA         NA
-#> 2:       60  inc_1  inc_0         NA         NA         NA         NA
-#>    Risk Difference RD 95% LCI RD 95% UCI RD SE
-#>              <num>      <num>      <num> <num>
-#> 1:              NA         NA         NA    NA
-#> 2:              NA         NA         NA    NA
+#>    Followup    A_x    A_y Risk Ratio  RR 95% LCI RR 95% UCI log(RR) SE
+#>       <num> <fctr> <fctr>      <num>       <num>      <num>      <num>
+#> 1:       60  inc_0  inc_1  2.4729157 0.031032019  197.06459   2.233783
+#> 2:       60  inc_1  inc_0  0.4043809 0.005074478   32.22478   2.233783
+#>    Risk Difference  RD 95% LCI RD 95% UCI      RD SE
+#>              <num>       <num>      <num>      <num>
+#> 1:      0.01538974 -0.03608651 0.06686598 0.02626387
+#> 2:     -0.01538974 -0.06686598 0.03608651 0.02626387
 #> 
 #> $sex_1
 #>    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE
 #>       <num> <fctr> <fctr>      <num>      <num>      <num>      <num>
-#> 1:       60  inc_0  inc_1         NA         NA         NA         NA
-#> 2:       60  inc_1  inc_0         NA         NA         NA         NA
-#>    Risk Difference RD 95% LCI RD 95% UCI RD SE
-#>              <num>      <num>      <num> <num>
-#> 1:              NA         NA         NA    NA
-#> 2:              NA         NA         NA    NA
+#> 1:       60  inc_0  inc_1  2.1410036  0.5303226   8.643600  0.7120256
+#> 2:       60  inc_1  inc_0  0.4670707  0.1156925   1.885645  0.7120256
+#>    Risk Difference   RD 95% LCI  RD 95% UCI       RD SE
+#>              <num>        <num>       <num>       <num>
+#> 1:     0.007384798 -0.008485615 0.023255212 0.008097299
+#> 2:    -0.007384798 -0.023255212 0.008485615 0.008097299
 ```

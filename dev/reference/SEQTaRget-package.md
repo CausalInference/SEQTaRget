@@ -28,8 +28,8 @@ Authors:
   ([ORCID](https://orcid.org/0009-0000-0103-9546))
 
 - Tom Palmer <remlapmot@hotmail.com>
-  ([ORCID](https://orcid.org/0000-0003-4655-4511))
-  ([ROR](https://ror.org/0524sp257))
+  ([ORCID](https://orcid.org/0000-0003-4655-4511)) (ROR: 0524sp257,
+  `https://ror.org/0524sp257`)
 
 - Paul Madley-Dowd <p.madley-dowd@bristol.ac.uk>
   ([ORCID](https://orcid.org/0000-0003-2932-9486))
@@ -42,5 +42,5 @@ Authors:
 
 Other contributors:
 
-- The President and Fellows of Harvard College
-  ([ROR](https://ror.org/03vek6s52)) \[copyright holder\]
+- The President and Fellows of Harvard College (ROR: 03vek6s52,
+  `https://ror.org/03vek6s52`) \[copyright holder\]

@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SEQTaRget</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.5.9001</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.6.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -282,30 +282,6 @@ the library before getting in to some sample use cases.</p>
 <span><span class="co">#&gt; ITT model created successfully</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Creating Survival curves</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Completed</span></span>
 <span></span>
@@ -314,24 +290,101 @@ the library before getting in to some sample use cases.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/risk_data.html">risk_data</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Index: &lt;Followup&gt;</span></span>
-<span><span class="co">#&gt;    Method Followup      A  Risk 95% LCI 95% UCI    SE</span></span>
-<span><span class="co">#&gt;    &lt;char&gt;    &lt;num&gt; &lt;char&gt; &lt;num&gt;   &lt;num&gt;   &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    ITT       60      0    NA      NA      NA    NA</span></span>
-<span><span class="co">#&gt; 2:    ITT       60      1    NA      NA      NA    NA</span></span>
+<span><span class="co">#&gt;    Method Followup      A       Risk 95% LCI    95% UCI         SE</span></span>
+<span><span class="co">#&gt;    &lt;char&gt;    &lt;num&gt; &lt;char&gt;      &lt;num&gt;   &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:    ITT       60      0 0.02118036       0 0.04697960 0.01316312</span></span>
+<span><span class="co">#&gt; 2:    ITT       60      1 0.02340018       0 0.06020067 0.01877610</span></span>
 <span><span class="fu"><a href="../reference/risk_comparison.html">risk_comparison</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE</span></span>
 <span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:       60  inc_0  inc_1         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt; 2:       60  inc_1  inc_0         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt;    Risk Difference RD 95% LCI RD 95% UCI RD SE</span></span>
-<span><span class="co">#&gt;              &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:              NA         NA         NA    NA</span></span>
-<span><span class="co">#&gt; 2:              NA         NA         NA    NA</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:       60  inc_0  inc_1  1.1048054  0.8539965   1.429274  0.1313786</span></span>
+<span><span class="co">#&gt; 2:       60  inc_1  inc_0  0.9051368  0.6996559   1.170965  0.1313786</span></span>
+<span><span class="co">#&gt;    Risk Difference  RD 95% LCI RD 95% UCI       RD SE</span></span>
+<span><span class="co">#&gt;              &lt;num&gt;       &lt;num&gt;      &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:     0.002219816 -0.01097548 0.01541511 0.006732419</span></span>
+<span><span class="co">#&gt; 2:    -0.002219816 -0.01541511 0.01097548 0.006732419</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="itt-with-5-bootstrap-samples-and-competing-events-multinomial-model">ITT with 5 bootstrap samples and competing events, multinomial
+model<a class="anchor" aria-label="anchor" href="#itt-with-5-bootstrap-samples-and-competing-events-multinomial-model"></a>
+</h2>
+<p>By default the outcome and competing event each have their own pooled
+logistic model. With <code>compevent.model = "multinomial"</code> they
+are instead modelled together with a multinomial pooled logistic model
+for the three-level event (none, outcome, competing event).</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">options</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQopts.html">SEQopts</a></span><span class="op">(</span>km.curves <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                   bootstrap <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                   seed <span class="op">=</span> <span class="fl">1636</span>,</span>
+<span>                   bootstrap.nboot <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>                   compevent <span class="op">=</span> <span class="st">"LTFU"</span>,</span>
+<span>                   <span class="co"># model the outcome and competing event together</span></span>
+<span>                   compevent.model <span class="op">=</span> <span class="st">"multinomial"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va">SEQdata.LTFU</span></span>
+<span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQuential.html">SEQuential</a></span><span class="op">(</span><span class="va">data</span>, id.col <span class="op">=</span> <span class="st">"ID"</span>,</span>
+<span>                          time.col <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>                          eligible.col <span class="op">=</span> <span class="st">"eligible"</span>,</span>
+<span>                          treatment.col <span class="op">=</span> <span class="st">"tx_init"</span>,</span>
+<span>                          outcome.col <span class="op">=</span> <span class="st">"outcome"</span>,</span>
+<span>                          time_varying.cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>, <span class="st">"L"</span>, <span class="st">"P"</span><span class="op">)</span>,</span>
+<span>                          fixed.cols <span class="op">=</span> <span class="st">"sex"</span>,</span>
+<span>                          method <span class="op">=</span> <span class="st">"ITT"</span>,</span>
+<span>                          options <span class="op">=</span> <span class="va">options</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Full dataset: 54,687 observations, 13 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Non-required columns provided, pruning for efficiency</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Pruned</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Original dataset (eligible subjects): 29,624 observations, 10 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expanding Data...</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Pre-filter expansion: 1,609,859 observations</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expanded dataset: 1,119,229 observations, 14 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expansion Successful</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Final analysis dataset: 1,119,229 observations, 14 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Moving forward with ITT analysis</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Bootstrapping with 80% of 1,000 subjects (800 subjects, ~895,383 observations per resample) 5 times</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ITT model created successfully</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Creating Survival curves</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Completed</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/km_curve.html">km_curve</a></span><span class="op">(</span><span class="va">model</span>, plot.type <span class="op">=</span> <span class="st">"risk"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="ITT_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="700"></p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># one row per treatment arm (A); Risk is the cumulative incidence of the outcome</span></span>
+<span><span class="fu"><a href="../reference/risk_data.html">risk_data</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Index: &lt;Followup&gt;</span></span>
+<span><span class="co">#&gt;    Method Followup      A       Risk 95% LCI    95% UCI         SE</span></span>
+<span><span class="co">#&gt;    &lt;char&gt;    &lt;num&gt; &lt;char&gt;      &lt;num&gt;   &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:    ITT       60      0 0.02127295       0 0.04715081 0.01320323</span></span>
+<span><span class="co">#&gt; 2:    ITT       60      1 0.02350512       0 0.06039549 0.01882196</span></span>
+<span><span class="co"># the two rows compare the arms both ways round (inc_0 vs inc_1 and inc_1 vs inc_0)</span></span>
+<span><span class="fu"><a href="../reference/risk_comparison.html">risk_comparison</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE</span></span>
+<span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:       60  inc_0  inc_1  1.1049300  0.8538863   1.429781   0.131502</span></span>
+<span><span class="co">#&gt; 2:       60  inc_1  inc_0  0.9050347  0.6994078   1.171116   0.131502</span></span>
+<span><span class="co">#&gt;    Risk Difference  RD 95% LCI RD 95% UCI       RD SE</span></span>
+<span><span class="co">#&gt;              &lt;num&gt;       &lt;num&gt;      &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:     0.002232172 -0.01099228 0.01545663 0.006747295</span></span>
+<span><span class="co">#&gt; 2:    -0.002232172 -0.01545663 0.01099228 0.006747295</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="itt-hazard-ratio-with-5-bootstrap-samples-and-competing-events">ITT hazard ratio with 5 bootstrap samples and competing events<a class="anchor" aria-label="anchor" href="#itt-hazard-ratio-with-5-bootstrap-samples-and-competing-events"></a>
 </h2>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">options</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQopts.html">SEQopts</a></span><span class="op">(</span><span class="co"># km.curves must be set to FALSE to turn on hazard </span></span>
 <span>                   <span class="co"># ratio creation</span></span>
 <span>                   km.curves <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -379,14 +432,76 @@ the library before getting in to some sample use cases.</p>
 <span></span>
 <span><span class="co"># retrieve hazard ratios</span></span>
 <span><span class="fu"><a href="../reference/hazard_ratio.html">hazard_ratio</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Hazard ratio          LCI          UCI </span></span>
-<span><span class="co">#&gt;    1.1241440    0.8317355    1.5193527</span></span></code></pre></div>
+<span><span class="co">#&gt;                Hazard ratio       LCI      UCI</span></span>
+<span><span class="co">#&gt; Fine-Gray          1.124144 0.8349415 1.513519</span></span>
+<span><span class="co">#&gt; Cause-specific     1.117710 0.8179720 1.527285</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="itt-hazard-ratio-with-5-bootstrap-samples-and-competing-events-multinomial-model">ITT hazard ratio with 5 bootstrap samples and competing events,
+multinomial model<a class="anchor" aria-label="anchor" href="#itt-hazard-ratio-with-5-bootstrap-samples-and-competing-events-multinomial-model"></a>
+</h2>
+<p>With a competing event, <code><a href="../reference/hazard_ratio.html">hazard_ratio()</a></code> reports two
+hazard ratios, both fit to the same simulated data: the Fine-Gray
+(subdistribution) hazard ratio, which keeps people who had the competing
+event in the risk set, and the cause-specific hazard ratio, which treats
+the competing event as censoring. Here the outcome and competing event
+are modelled with the multinomial model.</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">options</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQopts.html">SEQopts</a></span><span class="op">(</span>km.curves <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>                   hazard <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                   bootstrap <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                   seed <span class="op">=</span> <span class="fl">1636</span>,</span>
+<span>                   bootstrap.nboot <span class="op">=</span> <span class="fl">5</span>,</span>
+<span>                   compevent <span class="op">=</span> <span class="st">"LTFU"</span>,</span>
+<span>                   <span class="co"># model the outcome and competing event together</span></span>
+<span>                   compevent.model <span class="op">=</span> <span class="st">"multinomial"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va">SEQdata.LTFU</span></span>
+<span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQuential.html">SEQuential</a></span><span class="op">(</span><span class="va">data</span>, id.col <span class="op">=</span> <span class="st">"ID"</span>,</span>
+<span>                          time.col <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>                          eligible.col <span class="op">=</span> <span class="st">"eligible"</span>,</span>
+<span>                          treatment.col <span class="op">=</span> <span class="st">"tx_init"</span>,</span>
+<span>                          outcome.col <span class="op">=</span> <span class="st">"outcome"</span>,</span>
+<span>                          time_varying.cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>, <span class="st">"L"</span>, <span class="st">"P"</span><span class="op">)</span>,</span>
+<span>                          fixed.cols <span class="op">=</span> <span class="st">"sex"</span>,</span>
+<span>                          method <span class="op">=</span> <span class="st">"ITT"</span>,</span>
+<span>                          options <span class="op">=</span> <span class="va">options</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Full dataset: 54,687 observations, 13 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Non-required columns provided, pruning for efficiency</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Pruned</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Original dataset (eligible subjects): 29,624 observations, 10 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expanding Data...</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Pre-filter expansion: 1,609,859 observations</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expanded dataset: 1,119,229 observations, 14 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expansion Successful</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Final analysis dataset: 1,119,229 observations, 14 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Moving forward with ITT analysis</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Bootstrapping with 80% of 1,000 subjects (800 subjects, ~895,383 observations per resample) 5 times</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Completed</span></span>
+<span></span>
+<span><span class="co"># rows: Fine-Gray and cause-specific hazard ratios</span></span>
+<span><span class="fu"><a href="../reference/hazard_ratio.html">hazard_ratio</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                Hazard ratio       LCI      UCI</span></span>
+<span><span class="co">#&gt; Fine-Gray          1.032420 0.6649063 1.603069</span></span>
+<span><span class="co">#&gt; Cause-specific     1.029148 0.6520413 1.624352</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="itt-with-5-bootstrap-samples-and-competing-events-in-subgroups-defined-by-sex">ITT with 5 bootstrap samples and competing events in subgroups
 defined by sex<a class="anchor" aria-label="anchor" href="#itt-with-5-bootstrap-samples-and-competing-events-in-subgroups-defined-by-sex"></a>
 </h2>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">options</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQopts.html">SEQopts</a></span><span class="op">(</span>km.curves <span class="op">=</span> <span class="cn">TRUE</span>,               </span>
 <span>                   bootstrap <span class="op">=</span> <span class="cn">TRUE</span>,                </span>
 <span>                   seed <span class="op">=</span> <span class="fl">1636</span>,</span>
@@ -430,101 +545,53 @@ defined by sex<a class="anchor" aria-label="anchor" href="#itt-with-5-bootstrap-
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ITT model created successfully</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Creating Survival Curves for sex_0</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
+<span><span class="co">#&gt; Creating Survival Curves for sex_0 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Creating Survival Curves for sex_1</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
+<span><span class="co">#&gt; Creating Survival Curves for sex_1 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Completed</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/km_curve.html">km_curve</a></span><span class="op">(</span><span class="va">model</span>, plot.type <span class="op">=</span> <span class="st">"risk"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $sex_0</span></span></code></pre></div>
-<p><img src="ITT_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="700"></p>
+<p><img src="ITT_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="700"></p>
 <pre><code><span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $sex_1</span></span></code></pre>
-<p><img src="ITT_files/figure-html/unnamed-chunk-6-2.png" class="r-plt" alt="" width="700"></p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p><img src="ITT_files/figure-html/unnamed-chunk-8-2.png" class="r-plt" alt="" width="700"></p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/risk_data.html">risk_data</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $sex_0</span></span>
 <span><span class="co">#&gt; Index: &lt;Followup&gt;</span></span>
-<span><span class="co">#&gt;    Method Followup      A  Risk 95% LCI 95% UCI    SE</span></span>
-<span><span class="co">#&gt;    &lt;char&gt;    &lt;num&gt; &lt;char&gt; &lt;num&gt;   &lt;num&gt;   &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    ITT       60      0    NA      NA      NA    NA</span></span>
-<span><span class="co">#&gt; 2:    ITT       60      1    NA      NA      NA    NA</span></span>
+<span><span class="co">#&gt;    Method Followup      A       Risk 95% LCI    95% UCI         SE</span></span>
+<span><span class="co">#&gt;    &lt;char&gt;    &lt;num&gt; &lt;char&gt;      &lt;num&gt;   &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:    ITT       60      0 0.03923383       0 0.09356531 0.02772066</span></span>
+<span><span class="co">#&gt; 2:    ITT       60      1 0.04659544       0 0.13557436 0.04539824</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $sex_1</span></span>
 <span><span class="co">#&gt; Index: &lt;Followup&gt;</span></span>
-<span><span class="co">#&gt;    Method Followup      A  Risk 95% LCI 95% UCI    SE</span></span>
-<span><span class="co">#&gt;    &lt;char&gt;    &lt;num&gt; &lt;char&gt; &lt;num&gt;   &lt;num&gt;   &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    ITT       60      0    NA      NA      NA    NA</span></span>
-<span><span class="co">#&gt; 2:    ITT       60      1    NA      NA      NA    NA</span></span>
+<span><span class="co">#&gt;    Method Followup      A       Risk     95% LCI    95% UCI          SE</span></span>
+<span><span class="co">#&gt;    &lt;char&gt;    &lt;num&gt; &lt;char&gt;      &lt;num&gt;       &lt;num&gt;      &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:    ITT       60      0 0.01531631 0.005669145 0.02496348 0.004922114</span></span>
+<span><span class="co">#&gt; 2:    ITT       60      1 0.01459415 0.004905144 0.02428315 0.004943461</span></span>
 <span><span class="fu"><a href="../reference/risk_comparison.html">risk_comparison</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $sex_0</span></span>
 <span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE</span></span>
 <span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:       60  inc_0  inc_1         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt; 2:       60  inc_1  inc_0         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt;    Risk Difference RD 95% LCI RD 95% UCI RD SE</span></span>
-<span><span class="co">#&gt;              &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:              NA         NA         NA    NA</span></span>
-<span><span class="co">#&gt; 2:              NA         NA         NA    NA</span></span>
+<span><span class="co">#&gt; 1:       60  inc_0  inc_1  1.1876344  0.5812207   2.426747  0.3645925</span></span>
+<span><span class="co">#&gt; 2:       60  inc_1  inc_0  0.8420099  0.4120743   1.720517  0.3645925</span></span>
+<span><span class="co">#&gt;    Risk Difference  RD 95% LCI RD 95% UCI      RD SE</span></span>
+<span><span class="co">#&gt;              &lt;num&gt;       &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:     0.007361617 -0.04995181 0.06467504 0.02924208</span></span>
+<span><span class="co">#&gt; 2:    -0.007361617 -0.06467504 0.04995181 0.02924208</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $sex_1</span></span>
 <span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE</span></span>
 <span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:       60  inc_0  inc_1         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt; 2:       60  inc_1  inc_0         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt;    Risk Difference RD 95% LCI RD 95% UCI RD SE</span></span>
-<span><span class="co">#&gt;              &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:              NA         NA         NA    NA</span></span>
-<span><span class="co">#&gt; 2:              NA         NA         NA    NA</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:       60  inc_0  inc_1  0.9528501  0.6503008   1.396159   0.194913</span></span>
+<span><span class="co">#&gt; 2:       60  inc_1  inc_0  1.0494830  0.7162509   1.537750   0.194913</span></span>
+<span><span class="co">#&gt;    Risk Difference   RD 95% LCI  RD 95% UCI       RD SE</span></span>
+<span><span class="co">#&gt;              &lt;num&gt;        &lt;num&gt;       &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:   -0.0007221626 -0.007671405 0.006227080 0.003545597</span></span>
+<span><span class="co">#&gt; 2:    0.0007221626 -0.006227080 0.007671405 0.003545597</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

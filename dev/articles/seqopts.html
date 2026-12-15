@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SEQTaRget</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.5.9001</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.6.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -152,18 +152,26 @@ within [0, 1])</td>
 <td><code>"death"</code></td>
 </tr>
 <tr class="odd">
+<td><code>compevent.model</code></td>
+<td>Model for the outcome and competing event: <code>"binomial"</code>,
+a pooled logistic model for each, or <code>"multinomial"</code>, a
+multinomial pooled logistic model for the three-level event</td>
+<td>Character</td>
+<td><code>"multinomial"</code></td>
+</tr>
+<tr class="even">
 <td><code>covariates</code></td>
 <td>If provided, forces covariates for outcome models</td>
 <td>Character</td>
 <td><code>"X1+X2*X3+X4"</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>data.return</code></td>
 <td>Whether to return expanded data as output</td>
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>end_of_fup</code></td>
 <td>Estimate an outcome measured at a single follow-up time as a
 weighted per-arm average, instead of fitting a survival outcome model.
@@ -172,14 +180,14 @@ Incompatible with <code>km.curves</code>, <code>hazard</code>,
 <td>Logical</td>
 <td><code>TRUE</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>end_of_fup.time</code></td>
 <td>The follow-up time <code>k</code> at which the end-of-follow-up
 outcome is evaluated (required when <code>end_of_fup = TRUE</code>)</td>
 <td>Numeric</td>
 <td><code>12</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>end_of_fup.type</code></td>
 <td>Type of end-of-follow-up outcome: <code>"binary"</code> reports the
 weighted proportion per arm, <code>"continuous"</code> the weighted
@@ -187,7 +195,7 @@ mean</td>
 <td>Character</td>
 <td><code>"binary"</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>end_of_fup.window</code></td>
 <td>Half-width of the window used when a trial-period has no measurement
 at exactly <code>end_of_fup.time</code>; it then falls back to the
@@ -197,6 +205,14 @@ so at least <code>k</code> of follow-up has elapsed), and is censored if
 there is none</td>
 <td>Numeric</td>
 <td><code>3</code></td>
+</tr>
+<tr class="even">
+<td><code>expand.batch_size</code></td>
+<td>Number of IDs expanded at a time; <code>NA</code> chooses batches of
+about one million expanded rows, <code>Inf</code> expands every ID at
+once</td>
+<td>Numeric</td>
+<td><code>5000</code></td>
 </tr>
 <tr class="odd">
 <td><code>expand.only</code></td>
@@ -578,6 +594,13 @@ your preferred plotting software.</p>
 <td>List</td>
 <td><code>list("excuse1", "excuse2")</code></td>
 </tr>
+<tr class="odd">
+<td><code>excused.followup</code></td>
+<td>Follow-up time from which a switch away from each treatment level is
+excused; needs post-expansion weights</td>
+<td>Numeric</td>
+<td><code>c(NA, 6)</code></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -601,12 +624,20 @@ the decomposition method when estimating coefficients.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td><code>fastglm.control</code></td>
+<td>Named list of further arguments passed to
+<code><a href="https://jaredhuling.org/fastglm/reference/fastglm.html" class="external-link">fastglm::fastglm()</a></code>
+</td>
+<td>List</td>
+<td><code>list(maxit = 25L)</code></td>
+</tr>
+<tr class="even">
 <td><code>fastglm.method</code></td>
 <td>Method for decomposition by fastglm</td>
 <td>Integer</td>
 <td><code>3L</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>glm.package</code></td>
 <td>Package to use for fitting GLMs</td>
 <td>Character</td>
@@ -614,19 +645,19 @@ the decomposition method when estimating coefficients.</p>
 <code>"parglm"</code>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>indicator.baseline</code></td>
 <td>Identifier for baseline variables</td>
 <td>Character</td>
 <td><code>"_bas"</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>indicator.squared</code></td>
 <td>Identifier for squared variables</td>
 <td>Character</td>
 <td><code>"_sq"</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>parglm.control</code></td>
 <td>A control object from <code><a href="https://remlapmot.github.io/parglm/reference/parglm.control.html" class="external-link">parglm::parglm.control()</a></code> to pass
 to <code><a href="https://remlapmot.github.io/parglm/reference/parglm.html" class="external-link">parglm::parglm.fit()</a></code>

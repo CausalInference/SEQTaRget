@@ -13,7 +13,8 @@ inline.pred(
   case = "default",
   multi = FALSE,
   target = NULL,
-  cache = NULL
+  cache = NULL,
+  link = FALSE
 )
 ```
 
@@ -50,3 +51,7 @@ inline.pred(
 - cache:
 
   optional formula cache from init_formula_cache
+
+- link:
+
+  return the linear predictor rather than the probability

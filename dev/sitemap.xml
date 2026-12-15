@@ -24,6 +24,7 @@
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/SEQparams-class.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/SEQuential.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/SEQweights-class.html</loc></url>
+<url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/alias_to_zero.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/bake_spline_knots.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/bake_spline_knots_one.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/bootstrap_id_relabeler.html</loc></url>
@@ -49,6 +50,8 @@
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/endoffup.measure.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/endoffup.periods.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/endoffup.summary.html</loc></url>
+<url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/excused_followup_col.html</loc></url>
+<url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/expand.batch.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/fit_glm.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/followup.table.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/format_time.html</loc></url>
@@ -82,6 +85,7 @@
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/select_cached_level.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/selection_weight.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/show-SEQoutput-method.html</loc></url>
+<url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/softmax_hazards.html</loc></url>
 <url><loc>https://causalinference.github.io/SEQTaRget/dev/reference/subgroup_rows.html</loc></url>
 </urlset>
 

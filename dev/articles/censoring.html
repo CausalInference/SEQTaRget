@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SEQTaRget</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.5.9001</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.6.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -510,11 +510,84 @@ truncation, excused conditions for initiators and non-initiators
 <span><span class="co">#&gt; 2:       60 risk_1 risk_0  0.9727186     -0.02371061</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="per-protocol-censoring-weights-in-post-expanded-data-stopping-treatment-excused-after-a-minimum-time-on-it-i-e--a-dynamic-intervention">Per-protocol, censoring, weights in post-expanded data, stopping
+treatment excused after a minimum time on it (i.e. a dynamic
+intervention)<a class="anchor" aria-label="anchor" href="#per-protocol-censoring-weights-in-post-expanded-data-stopping-treatment-excused-after-a-minimum-time-on-it-i-e--a-dynamic-intervention"></a>
+</h2>
+<p>Here the strategies are “never start treatment” and “start treatment
+and stay on it for at least 6 periods”. Trials start when treatment
+starts, so follow-up in a treated trial is time on treatment.
+<code>excused.followup = c(NA, 6)</code> excuses stopping treatment from
+follow-up 6 onwards, so only a stop before then is censored.
+<code>NA</code> leaves starting treatment in the untreated arm censored
+as before.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">options</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQopts.html">SEQopts</a></span><span class="op">(</span>km.curves <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                   weighted <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                   <span class="co"># follow-up only exists after expansion</span></span>
+<span>                   weight.preexpansion <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>                   excused <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>                   <span class="co"># excuse stopping treatment from follow-up 6 onwards</span></span>
+<span>                   excused.followup <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="fl">6</span><span class="op">)</span>,</span>
+<span>                   treat.level <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>,</span>
+<span>                   weight.p99 <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="va">SEQdata</span></span>
+<span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQuential.html">SEQuential</a></span><span class="op">(</span><span class="va">data</span>,</span>
+<span>                    id.col <span class="op">=</span> <span class="st">"ID"</span>,</span>
+<span>                    time.col <span class="op">=</span> <span class="st">"time"</span>,</span>
+<span>                    eligible.col <span class="op">=</span> <span class="st">"eligible"</span>,</span>
+<span>                    treatment.col <span class="op">=</span> <span class="st">"tx_init"</span>,</span>
+<span>                    outcome.col <span class="op">=</span> <span class="st">"outcome"</span>,</span>
+<span>                    time_varying.cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"N"</span>, <span class="st">"L"</span>, <span class="st">"P"</span><span class="op">)</span>,</span>
+<span>                    fixed.cols <span class="op">=</span> <span class="st">"sex"</span>,</span>
+<span>                    method <span class="op">=</span> <span class="st">"censoring"</span>,</span>
+<span>                    options <span class="op">=</span> <span class="va">options</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Full dataset: 12,180 observations, 11 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Non-required columns provided, pruning for efficiency</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Pruned</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Original dataset (eligible subjects): 9,203 observations, 9 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expanding Data...</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Pre-filter expansion: 310,080 observations</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expanded dataset (pre-censoring): 248,485 observations, 20 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expanded dataset (post-censoring): 145,699 observations, 20 variables</span></span>
+<span><span class="co">#&gt;   entering outcome model (uncensored): 141,699</span></span>
+<span><span class="co">#&gt;   artificially censored (treatment switch): 4,000</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Expansion Successful</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Final analysis dataset: 145,699 observations, 20 variables</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Moving forward with censoring analysis</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; censoring model created successfully</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Creating Survival curves</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Completed</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/km_curve.html">km_curve</a></span><span class="op">(</span><span class="va">model</span>, plot.type <span class="op">=</span> <span class="st">"risk"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="censoring_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Risk plot by treatment group." width="700"></p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/risk_comparison.html">risk_comparison</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio Risk Difference</span></span>
+<span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;           &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:       60 risk_0 risk_1  1.3382745       0.2235281</span></span>
+<span><span class="co">#&gt; 2:       60 risk_1 risk_0  0.7472308      -0.2235281</span></span></code></pre></div>
+</div>
+<div class="section level2">
 <h2 id="per-protocol-censoring-weights-in-post-expanded-data-and-no-truncation-excused-conditions-for-initiators-and-non-initiators-i-e--dynamic-interventions-and-a-competing-event">Per-protocol, censoring, weights in post-expanded data and no
 truncation, excused conditions for initiators and non-initiators
 (i.e. dynamic interventions) and a competing event<a class="anchor" aria-label="anchor" href="#per-protocol-censoring-weights-in-post-expanded-data-and-no-truncation-excused-conditions-for-initiators-and-non-initiators-i-e--dynamic-interventions-and-a-competing-event"></a>
 </h2>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">options</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQopts.html">SEQopts</a></span><span class="op">(</span>km.curves <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                   weighted <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                   weight.preexpansion <span class="op">=</span> <span class="cn">FALSE</span>,</span>
@@ -563,34 +636,30 @@ truncation, excused conditions for initiators and non-initiators
 <span><span class="co">#&gt; censoring model created successfully</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Creating Survival curves</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Completed</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/km_curve.html">km_curve</a></span><span class="op">(</span><span class="va">model</span>, plot.type <span class="op">=</span> <span class="st">"risk"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="censoring_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="Risk plot by treatment group." width="700"></p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<p><img src="censoring_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="Risk plot by treatment group." width="700"></p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/risk_data.html">risk_data</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Index: &lt;Followup&gt;</span></span>
-<span><span class="co">#&gt;       Method Followup      A  Risk</span></span>
-<span><span class="co">#&gt;       &lt;char&gt;    &lt;num&gt; &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: censoring       60      0    NA</span></span>
-<span><span class="co">#&gt; 2: censoring       60      1    NA</span></span>
+<span><span class="co">#&gt;       Method Followup      A       Risk</span></span>
+<span><span class="co">#&gt;       &lt;char&gt;    &lt;num&gt; &lt;char&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1: censoring       60      0 0.01670184</span></span>
+<span><span class="co">#&gt; 2: censoring       60      1 0.02057693</span></span>
 <span><span class="fu"><a href="../reference/risk_comparison.html">risk_comparison</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio Risk Difference</span></span>
 <span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;           &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:       60  inc_0  inc_1         NA              NA</span></span>
-<span><span class="co">#&gt; 2:       60  inc_1  inc_0         NA              NA</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:       60  inc_0  inc_1  1.2320160     0.003875093</span></span>
+<span><span class="co">#&gt; 2:       60  inc_1  inc_0  0.8116778    -0.003875093</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="per-protocol-censoring-weights-in-post-expanded-data-and-no-truncation-excused-conditions-for-initiators-and-non-initiators-i-e--dynamic-interventions-and-hazard-ratio">Per-protocol, censoring, weights in post-expanded data and no
 truncation, excused conditions for initiators and non-initiators
 (i.e. dynamic interventions) and hazard ratio<a class="anchor" aria-label="anchor" href="#per-protocol-censoring-weights-in-post-expanded-data-and-no-truncation-excused-conditions-for-initiators-and-non-initiators-i-e--dynamic-interventions-and-hazard-ratio"></a>
 </h2>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">options</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/SEQopts.html">SEQopts</a></span><span class="op">(</span><span class="co"># tell SEQuential to run hazard ratios</span></span>
 <span>                   hazard <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>                   weighted <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -634,7 +703,7 @@ truncation, excused conditions for initiators and non-initiators
 <span><span class="co">#&gt; Completed</span></span>
 <span><span class="fu"><a href="../reference/hazard_ratio.html">hazard_ratio</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Hazard ratio          LCI          UCI </span></span>
-<span><span class="co">#&gt;     1.170182           NA           NA</span></span></code></pre></div>
+<span><span class="co">#&gt;     1.171539           NA           NA</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -16,5 +16,7 @@ hazard_ratio(object)
 
 ## Value
 
-A named vector of hazard ratios, or a named list of vectors when
-subgroups are specified
+A named vector of the hazard ratio and its CI, or a named list of these
+when subgroups are specified. With a competing event, a matrix with a
+row for the Fine-Gray (subdistribution) and the cause-specific hazard
+ratio

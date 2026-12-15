@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SEQTaRget</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.5.9001</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.6.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -293,8 +293,20 @@ to errors.</p>
 <span><span class="co">#&gt; Moving forward with dose-response analysis</span></span>
 <span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
 <span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Bootstrapping with 80% of 1,000 subjects (800 subjects, ~895,383 observations per resample) 5 times</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
 <span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
 <span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
 <span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
@@ -309,30 +321,6 @@ to errors.</p>
 <span><span class="co">#&gt; dose-response model created successfully</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Creating Survival curves</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Completed</span></span>
 <span></span>
@@ -341,19 +329,19 @@ to errors.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/risk_data.html">risk_data</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Index: &lt;Followup&gt;</span></span>
-<span><span class="co">#&gt;           Method Followup      A  Risk 95% LCI 95% UCI    SE</span></span>
-<span><span class="co">#&gt;           &lt;char&gt;    &lt;num&gt; &lt;char&gt; &lt;num&gt;   &lt;num&gt;   &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: dose-response       60      0    NA      NA      NA    NA</span></span>
-<span><span class="co">#&gt; 2: dose-response       60      1    NA      NA      NA    NA</span></span>
+<span><span class="co">#&gt;           Method Followup      A        Risk 95% LCI    95% UCI          SE</span></span>
+<span><span class="co">#&gt;           &lt;char&gt;    &lt;num&gt; &lt;char&gt;       &lt;num&gt;   &lt;num&gt;      &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1: dose-response       60      0 0.007489485       0 0.03528195 0.014180091</span></span>
+<span><span class="co">#&gt; 2: dose-response       60      1 0.017202435       0 0.03481793 0.008987661</span></span>
 <span><span class="fu"><a href="../reference/risk_comparison.html">risk_comparison</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE</span></span>
 <span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:       60  inc_0  inc_1         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt; 2:       60  inc_1  inc_0         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt;    Risk Difference RD 95% LCI RD 95% UCI RD SE</span></span>
-<span><span class="co">#&gt;              &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:              NA         NA         NA    NA</span></span>
-<span><span class="co">#&gt; 2:              NA         NA         NA    NA</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:       60  inc_0  inc_1  2.2968783  0.3152586  16.734357    1.01324</span></span>
+<span><span class="co">#&gt; 2:       60  inc_1  inc_0  0.4353735  0.0597573   3.171999    1.01324</span></span>
+<span><span class="co">#&gt;    Risk Difference  RD 95% LCI RD 95% UCI     RD SE</span></span>
+<span><span class="co">#&gt;              &lt;num&gt;       &lt;num&gt;      &lt;num&gt;     &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:      0.00971295 -0.01186313 0.03128903 0.0110084</span></span>
+<span><span class="co">#&gt; 2:     -0.00971295 -0.03128903 0.01186313 0.0110084</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="dose-response-hazard-ratio-with-5-bootstrap-samples-and-competing-events">Dose-response hazard ratio with 5 bootstrap samples and competing
@@ -407,8 +395,9 @@ events<a class="anchor" aria-label="anchor" href="#dose-response-hazard-ratio-wi
 <span></span>
 <span><span class="co"># retrieve hazard ratios</span></span>
 <span><span class="fu"><a href="../reference/hazard_ratio.html">hazard_ratio</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Hazard ratio          LCI          UCI </span></span>
-<span><span class="co">#&gt;    1.0922586    0.9843723    1.2119692</span></span></code></pre></div>
+<span><span class="co">#&gt;                Hazard ratio      LCI      UCI</span></span>
+<span><span class="co">#&gt; Fine-Gray          1.092259 1.006041 1.185865</span></span>
+<span><span class="co">#&gt; Cause-specific     1.091588 1.002891 1.188130</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="dose-response-with-5-bootstrap-samples-and-competing-events-in-subgroups-defined-by-sex">Dose-response with 5 bootstrap samples and competing events in
@@ -457,8 +446,32 @@ subgroups defined by sex<a class="anchor" aria-label="anchor" href="#dose-respon
 <span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
 <span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
 <span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Bootstrapping with 80% of 1,000 subjects (800 subjects, ~895,383 observations per resample) 5 times</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
+<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
+<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
 <span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
 <span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
 <span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
@@ -478,57 +491,9 @@ subgroups defined by sex<a class="anchor" aria-label="anchor" href="#dose-respon
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; dose-response model created successfully</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Creating Survival Curves for sex_0</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
+<span><span class="co">#&gt; Creating Survival Curves for sex_0 </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Creating Survival Curves for sex_1</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: Cholesky factorization is singular or ill-conditioned; the model was</span></span>
-<span><span class="co">#&gt; fit with pivoted QR (method = 0) instead.</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
-<span><span class="co">#&gt; Warning: prediction is not estimable for some rows of the rank-deficient design</span></span>
+<span><span class="co">#&gt; Creating Survival Curves for sex_1 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Completed</span></span>
 <span></span>
@@ -542,37 +507,37 @@ subgroups defined by sex<a class="anchor" aria-label="anchor" href="#dose-respon
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/risk_data.html">risk_data</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $sex_0</span></span>
 <span><span class="co">#&gt; Index: &lt;Followup&gt;</span></span>
-<span><span class="co">#&gt;           Method Followup      A  Risk 95% LCI 95% UCI    SE</span></span>
-<span><span class="co">#&gt;           &lt;char&gt;    &lt;num&gt; &lt;char&gt; &lt;num&gt;   &lt;num&gt;   &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: dose-response       60      0    NA      NA      NA    NA</span></span>
-<span><span class="co">#&gt; 2: dose-response       60      1    NA      NA      NA    NA</span></span>
+<span><span class="co">#&gt;           Method Followup      A       Risk 95% LCI    95% UCI         SE</span></span>
+<span><span class="co">#&gt;           &lt;char&gt;    &lt;num&gt; &lt;char&gt;      &lt;num&gt;   &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1: dose-response       60      0 0.01044848       0 0.09268097 0.04195612</span></span>
+<span><span class="co">#&gt; 2: dose-response       60      1 0.02583822       0 0.06051715 0.01769366</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $sex_1</span></span>
 <span><span class="co">#&gt; Index: &lt;Followup&gt;</span></span>
-<span><span class="co">#&gt;           Method Followup      A  Risk 95% LCI 95% UCI    SE</span></span>
-<span><span class="co">#&gt;           &lt;char&gt;    &lt;num&gt; &lt;char&gt; &lt;num&gt;   &lt;num&gt;   &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: dose-response       60      0    NA      NA      NA    NA</span></span>
-<span><span class="co">#&gt; 2: dose-response       60      1    NA      NA      NA    NA</span></span>
+<span><span class="co">#&gt;           Method Followup      A        Risk     95% LCI    95% UCI          SE</span></span>
+<span><span class="co">#&gt;           &lt;char&gt;    &lt;num&gt; &lt;char&gt;       &lt;num&gt;       &lt;num&gt;      &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1: dose-response       60      0 0.006472196 0.000000000 0.01316635 0.003415446</span></span>
+<span><span class="co">#&gt; 2: dose-response       60      1 0.013856994 0.002770533 0.02494346 0.005656462</span></span>
 <span><span class="fu"><a href="../reference/risk_comparison.html">risk_comparison</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $sex_0</span></span>
-<span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE</span></span>
-<span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:       60  inc_0  inc_1         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt; 2:       60  inc_1  inc_0         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt;    Risk Difference RD 95% LCI RD 95% UCI RD SE</span></span>
-<span><span class="co">#&gt;              &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:              NA         NA         NA    NA</span></span>
-<span><span class="co">#&gt; 2:              NA         NA         NA    NA</span></span>
+<span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio  RR 95% LCI RR 95% UCI log(RR) SE</span></span>
+<span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;       &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:       60  inc_0  inc_1  2.4729157 0.031032019  197.06459   2.233783</span></span>
+<span><span class="co">#&gt; 2:       60  inc_1  inc_0  0.4043809 0.005074478   32.22478   2.233783</span></span>
+<span><span class="co">#&gt;    Risk Difference  RD 95% LCI RD 95% UCI      RD SE</span></span>
+<span><span class="co">#&gt;              &lt;num&gt;       &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:      0.01538974 -0.03608651 0.06686598 0.02626387</span></span>
+<span><span class="co">#&gt; 2:     -0.01538974 -0.06686598 0.03608651 0.02626387</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $sex_1</span></span>
 <span><span class="co">#&gt;    Followup    A_x    A_y Risk Ratio RR 95% LCI RR 95% UCI log(RR) SE</span></span>
 <span><span class="co">#&gt;       &lt;num&gt; &lt;fctr&gt; &lt;fctr&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:       60  inc_0  inc_1         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt; 2:       60  inc_1  inc_0         NA         NA         NA         NA</span></span>
-<span><span class="co">#&gt;    Risk Difference RD 95% LCI RD 95% UCI RD SE</span></span>
-<span><span class="co">#&gt;              &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:              NA         NA         NA    NA</span></span>
-<span><span class="co">#&gt; 2:              NA         NA         NA    NA</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:       60  inc_0  inc_1  2.1410036  0.5303226   8.643600  0.7120256</span></span>
+<span><span class="co">#&gt; 2:       60  inc_1  inc_0  0.4670707  0.1156925   1.885645  0.7120256</span></span>
+<span><span class="co">#&gt;    Risk Difference   RD 95% LCI  RD 95% UCI       RD SE</span></span>
+<span><span class="co">#&gt;              &lt;num&gt;        &lt;num&gt;       &lt;num&gt;       &lt;num&gt;</span></span>
+<span><span class="co">#&gt; 1:     0.007384798 -0.008485615 0.023255212 0.008097299</span></span>
+<span><span class="co">#&gt; 2:    -0.007384798 -0.023255212 0.008485615 0.008097299</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

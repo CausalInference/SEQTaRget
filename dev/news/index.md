@@ -2,6 +2,116 @@
 
 ## SEQTaRget (development version)
 
+- New `excused.followup` option in
+  [`SEQopts()`](https://causalinference.github.io/SEQTaRget/dev/reference/SEQopts.md)
+  for dynamic strategies that depend on time since a trial started. A
+  switch away from `treat.level[[i]]` is excused from follow-up
+  `excused.followup[i]` onwards, e.g. `excused.followup = c(NA, 6)`
+  excuses stopping treatment after 6 periods on it. It can be combined
+  with `excused.cols` and needs post-expansion weights
+  (`weight.preexpansion = FALSE`).
+- Fix excused censoring (`excused = TRUE`) censoring a later switch
+  after an excused one. Once a switch is excused, no later switch in
+  that trial should be censored, as in pySEQTarget and the weight
+  models, but the count of excused switches was only carried on the
+  switch rows themselves, so a later switch back was censored unless it
+  was excused in its own right. This mattered when one arm has no
+  excused column, e.g. `excused.cols = c(NA, "excusedOne")`: someone who
+  stopped treatment with `excusedOne = 1` and later restarted was
+  censored at the restart. In `SEQdata` with
+  `excused.cols = c(NA, "excusedOne")` and pre-expansion weights the
+  risks at follow-up 60 move from 0.813 and 0.979 to 0.641 and 0.881
+  (both arms change because they share the outcome model). With both
+  columns set, as in the vignettes, `SEQdata` results are unchanged, but
+  multinomial results can change: in `SEQdata.multitreatment` someone
+  excused from level 1 could switch to level 2, which has no excused
+  column, and was then censored on leaving it.
+- With a competing event,
+  [`hazard_ratio()`](https://causalinference.github.io/SEQTaRget/dev/reference/hazard_ratio.md)
+  now returns a matrix with the cause-specific hazard ratio, which
+  treats the competing event as censoring, in a second row below the
+  Fine-Gray (subdistribution) hazard ratio. Both are fit to the same
+  simulated data and bootstrap resamples.
+- New `compevent.model` option in
+  [`SEQopts()`](https://causalinference.github.io/SEQTaRget/dev/reference/SEQopts.md).
+  `"multinomial"` models the outcome and competing event with a
+  multinomial pooled logistic model (none / outcome / competing event,
+  fit as two baseline-category logits), the discrete-time analogue of
+  the Aalen-Johansen estimator, for the cumulative incidence and the
+  hazard ratio simulation. The default, `"binomial"`, keeps the separate
+  pooled logistic models.
+- New `fastglm.control` option in
+  [`SEQopts()`](https://causalinference.github.io/SEQTaRget/dev/reference/SEQopts.md):
+  a named list of further arguments passed to
+  [`fastglm::fastglm()`](https://jaredhuling.org/fastglm/reference/fastglm.html),
+  e.g. `list(maxit = 25L)` to cap the number of iterations.
+- Speed up the hazard ratio simulation (`hazard = TRUE`), about 2.5
+  times faster for a bootstrapped analysis of `SEQdata`. Estimates are
+  unchanged.
+- Skip the design matrix scan on predictions unless the linear predictor
+  is non-finite.
+
+## SEQTaRget v1.4.6
+
+CRAN release: 2026-12-01
+
+- Fix the competing event cumulative incidence (`compevent` with
+  `km.curves = TRUE`), which multiplied the outcome probability in each
+  interval by the event-free survival through the end of that interval
+  rather than of the previous one (Young et al. 2020, Stat Med
+  39:1199-1236), and so was too low: with a competing event that never
+  occurs it gave 0.804 at follow-up 60 in `SEQdata` against a risk of
+  0.837, where the two should be equal. In `SEQdata.LTFU` with
+  `compevent = "LTFU"` the ITT cumulative incidences at follow-up 60
+  move from 0.0211 and 0.0233 to 0.0212 and 0.0234. Thanks to Chen-Yang
+  Su ([@chenyangsu](https://github.com/chenyangsu),
+  [\#177](https://github.com/CausalInference/SEQTaRget/issues/177)).
+- Fix the competing event model (`compevent`). The survival curves fit
+  it on only the first row of each trial (`followup == 0`), so it could
+  not depend on follow-up time - its `followup` terms were aliased - and
+  it was unweighted; the hazard ratios fit a second, also unweighted,
+  model on all rows. It is now fit once, alongside the outcome model, on
+  the same rows, covariates and weights, as in pySEQTarget, refit in
+  every bootstrap resample, and used by both the survival curves and the
+  hazard ratios. This changes every competing event cumulative
+  incidence, and the risk differences, risk ratios and hazard ratios
+  computed from it: in `SEQdata.LTFU` with `compevent = "LTFU"` the ITT
+  cumulative incidences at follow-up 60 move from 0.0216 and 0.0239 to
+  0.0211 and 0.0233, now matching pySEQTarget.
+  [`compevent()`](https://causalinference.github.io/SEQTaRget/dev/reference/compevent.md)
+  now also returns the models when `km.curves = FALSE`.
+- Fix bootstraps and predictions from rank-deficient models with fastglm
+  0.1.3 or later. fastglm now reports the coefficients of aliased
+  columns as `NA` rather than 0, and its
+  [`predict()`](https://rdrr.io/r/stats/predict.html) returns `NA`
+  wherever an aliased column is non-zero. A bootstrap warm-started from
+  a rank-deficient full-data fit therefore stopped with “cannot find
+  valid starting values” (e.g. a subgroup with few members), and risks
+  predicted from such a model were `NA` (e.g. the bootstrap CIs with a
+  competing event). Aliased coefficients are now treated as 0 in
+  predictions and warm starts, as
+  [`predict.glm()`](https://rdrr.io/r/stats/predict.glm.html) does, so
+  results are the same as with earlier fastglm versions.
+- Give an informative error when the expanded data has no trials
+  starting on one of the `treat.level` values, instead of the
+  model-fitting error “contrasts can be applied only to factors with 2
+  or more levels”. This happens, for example, with
+  `selection.first_trial = TRUE` in `SEQdata`, where every ID’s first
+  eligible trial starts untreated.
+- Reduce the memory used by the expansion.
+  [`SEQuential()`](https://causalinference.github.io/SEQTaRget/dev/reference/SEQuential.md)
+  now expands the data a batch of IDs at a time and stacks the results,
+  and builds the follow-up of only the eligible trial starts rather than
+  of every row and then dropping the ineligible ones. The expanded data,
+  and so every estimate, is unchanged. On 9,000 people with 60 periods
+  (7.5 million expanded rows, 540 MB) the expansion’s peak memory fell
+  from 2.4 GB to 1.4 GB, and its time from 7.9 to 5.4 seconds. The new
+  `expand.batch_size` option in
+  [`SEQopts()`](https://causalinference.github.io/SEQTaRget/dev/reference/SEQopts.md)
+  sets the number of IDs per batch; the default, `NA`, chooses batches
+  of about one million expanded rows, and `Inf` expands every ID at
+  once. The outcome and weight models still need the full expanded data,
+  so they now set the peak memory of most analyses.
 - Fix the risks and hazard ratios being biased with
   `selection.random = TRUE`. Selection keeps a proportion
   `selection.prob` of the trials starting on the first level of

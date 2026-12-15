@@ -20,12 +20,14 @@ here in greater detail:
 | `bootstrap.nboot` | Number of bootstraps to run in addition to the full model | Integer | `100L` |
 | `bootstrap.sample` | Subsample of data to use when bootstrapping | Numeric double \[0, 1\] | `0.8` |
 | `compevent` | Column name for competing event variable | Character | `"death"` |
+| `compevent.model` | Model for the outcome and competing event: `"binomial"`, a pooled logistic model for each, or `"multinomial"`, a multinomial pooled logistic model for the three-level event | Character | `"multinomial"` |
 | `covariates` | If provided, forces covariates for outcome models | Character | `"X1+X2*X3+X4"` |
 | `data.return` | Whether to return expanded data as output | Logical | `TRUE` |
 | `end_of_fup` | Estimate an outcome measured at a single follow-up time as a weighted per-arm average, instead of fitting a survival outcome model. Incompatible with `km.curves`, `hazard`, `compevent` and the dose-response method | Logical | `TRUE` |
 | `end_of_fup.time` | The follow-up time `k` at which the end-of-follow-up outcome is evaluated (required when `end_of_fup = TRUE`) | Numeric | `12` |
 | `end_of_fup.type` | Type of end-of-follow-up outcome: `"binary"` reports the weighted proportion per arm, `"continuous"` the weighted mean | Character | `"binary"` |
 | `end_of_fup.window` | Half-width of the window used when a trial-period has no measurement at exactly `end_of_fup.time`; it then falls back to the measurement nearest to `k` within `[k - window, k + window]` (ties broken toward the later one, so at least `k` of follow-up has elapsed), and is censored if there is none | Numeric | `3` |
+| `expand.batch_size` | Number of IDs expanded at a time; `NA` chooses batches of about one million expanded rows, `Inf` expands every ID at once | Numeric | `5000` |
 | `expand.only` | Return the expanded dataset and skip analysis | Logical | `TRUE` |
 | `followup.class` | Whether to expand followup values to an indicator matrix | Logical | `FALSE` |
 | `followup.include` | Whether to include `followup` and `followup_squared` in outcome models | Logical | `TRUE` |
@@ -101,6 +103,7 @@ yourself through your preferred plotting software.
 |----|----|----|----|
 | `excused` | When censoring, whether there is an excused condition | Logical | `TRUE` |
 | `excused.cols` | List of column names for treatment switch excuses | List | `list("excuse1", "excuse2")` |
+| `excused.followup` | Follow-up time from which a switch away from each treatment level is excused; needs post-expansion weights | Numeric | `c(NA, 6)` |
 
 #### Internal Options
 
@@ -109,6 +112,7 @@ decomposition method when estimating coefficients.
 
 | Option Name | Description | Input Type | Example |
 |----|----|----|----|
+| `fastglm.control` | Named list of further arguments passed to [`fastglm::fastglm()`](https://jaredhuling.org/fastglm/reference/fastglm.html) | List | `list(maxit = 25L)` |
 | `fastglm.method` | Method for decomposition by fastglm | Integer | `3L` |
 | `glm.package` | Package to use for fitting GLMs | Character | either `"fastglm"` (default) or `"parglm"` |
 | `indicator.baseline` | Identifier for baseline variables | Character | `"_bas"` |

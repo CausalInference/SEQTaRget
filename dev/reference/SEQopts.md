@@ -16,6 +16,7 @@ SEQopts(
   cense.eligible = NA,
   cense.numerator = NA,
   compevent = NA,
+  compevent.model = "binomial",
   covariates = NA,
   data.return = FALSE,
   denominator = NA,
@@ -30,7 +31,10 @@ SEQopts(
   end_of_fup.window = 0,
   excused = FALSE,
   excused.cols = c(NA, NA),
+  excused.followup = c(NA, NA),
+  expand.batch_size = NA,
   expand.only = FALSE,
+  fastglm.control = NULL,
   fastglm.method = 2L,
   followup.class = FALSE,
   followup.include = TRUE,
@@ -134,6 +138,16 @@ SEQopts(
 
   String: column name for competing event indicator
 
+- compevent.model:
+
+  String: how the outcome and competing event are modelled when
+  `compevent` is set. `"binomial"` (default) fits a pooled logistic
+  model for each event on the same rows; `"multinomial"` fits a
+  multinomial pooled logistic model for the three-level event (none,
+  outcome, competing event), the discrete-time analogue of
+  Aalen-Johansen, as two baseline-category logits. A row with both
+  events counts as a competing event
+
 - covariates:
 
   String: covariates to the right hand side of a formula object
@@ -219,6 +233,24 @@ SEQopts(
   `treat.level[[i]]` (e.g. `excusedZero = 1` excuses a switch from 0 to
   1)
 
+- excused.followup:
+
+  Numeric: follow-up times, one per `treat.level` in the same order; a
+  switch away from `treat.level[[i]]` is excused from follow-up
+  `excused.followup[i]` onwards, e.g. `c(NA, 6)` excuses stopping
+  treatment from 6 periods after starting. `NA` (default) sets no
+  follow-up excuse for that level. Combines with `excused.cols`, needs
+  `method = "censoring"` and, when weighted,
+  `weight.preexpansion = FALSE`
+
+- expand.batch_size:
+
+  Integer: number of IDs expanded at a time. The expansion works one
+  batch of IDs at a time and stacks the results, which gives the same
+  expanded data while keeping the memory used by the expansion to that
+  of one batch. `Inf` expands every ID at once. Default `NA` chooses
+  batches of about one million expanded rows
+
 - expand.only:
 
   Logical: if `TRUE`,
@@ -227,6 +259,13 @@ SEQopts(
   skips weighting, outcome modelling and survival/risk steps. Useful
   when you only need the expanded dataset (e.g. to inspect or store
   separately). Default is `FALSE`
+
+- fastglm.control:
+
+  List: named list of further arguments passed to
+  [`fastglm::fastglm()`](https://jaredhuling.org/fastglm/reference/fastglm.html),
+  e.g. `list(maxit = 25L, tol = 1e-7)`, default is `NULL`. Ignored when
+  `glm.package = "parglm"`
 
 - fastglm.method:
 

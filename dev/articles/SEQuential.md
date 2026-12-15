@@ -109,7 +109,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -133,7 +133,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -157,7 +157,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -181,7 +181,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -205,7 +205,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -229,7 +229,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -253,7 +253,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -277,7 +277,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -301,7 +301,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -325,7 +325,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -349,7 +349,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -373,7 +373,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -397,7 +397,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -421,7 +421,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -445,7 +445,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -469,7 +469,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -493,7 +493,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -517,7 +517,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -541,7 +541,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -565,7 +565,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:
@@ -589,7 +589,7 @@ outcome(model)     # Returns a list of only the outcome models
 #> 
 #> Call:
 #> fastglm.default(x = X, y = y, family = family, start = start, 
-#>     method = params@fastglm.method)
+#>     method = 2L)
 #> Family: quasibinomial (logit link)
 #> 
 #> Coefficients:

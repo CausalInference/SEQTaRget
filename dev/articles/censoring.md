@@ -447,6 +447,83 @@ risk_comparison(model)
 #> 2:       60 risk_1 risk_0  0.9727186     -0.02371061
 ```
 
+## Per-protocol, censoring, weights in post-expanded data, stopping treatment excused after a minimum time on it (i.e. a dynamic intervention)
+
+Here the strategies are “never start treatment” and “start treatment and
+stay on it for at least 6 periods”. Trials start when treatment starts,
+so follow-up in a treated trial is time on treatment.
+`excused.followup = c(NA, 6)` excuses stopping treatment from follow-up
+6 onwards, so only a stop before then is censored. `NA` leaves starting
+treatment in the untreated arm censored as before.
+
+``` r
+
+options <- SEQopts(km.curves = TRUE,
+                   weighted = TRUE,
+                   # follow-up only exists after expansion
+                   weight.preexpansion = FALSE,
+                   excused = TRUE,
+                   # excuse stopping treatment from follow-up 6 onwards
+                   excused.followup = c(NA, 6),
+                   treat.level = c(0, 1),
+                   weight.p99 = TRUE)
+data <- SEQdata
+model <- SEQuential(data,
+                    id.col = "ID",
+                    time.col = "time",
+                    eligible.col = "eligible",
+                    treatment.col = "tx_init",
+                    outcome.col = "outcome",
+                    time_varying.cols = c("N", "L", "P"),
+                    fixed.cols = "sex",
+                    method = "censoring",
+                    options = options)
+#> 
+#> Full dataset: 12,180 observations, 11 variables
+#> 
+#> Non-required columns provided, pruning for efficiency
+#> 
+#> Pruned
+#> 
+#> Original dataset (eligible subjects): 9,203 observations, 9 variables
+#> 
+#> Expanding Data...
+#> 
+#> Pre-filter expansion: 310,080 observations
+#> 
+#> Expanded dataset (pre-censoring): 248,485 observations, 20 variables
+#> 
+#> Expanded dataset (post-censoring): 145,699 observations, 20 variables
+#>   entering outcome model (uncensored): 141,699
+#>   artificially censored (treatment switch): 4,000
+#> 
+#> Expansion Successful
+#> 
+#> Final analysis dataset: 145,699 observations, 20 variables
+#> 
+#> Moving forward with censoring analysis
+#> 
+#> censoring model created successfully
+#> 
+#> Creating Survival curves
+#> 
+#> Completed
+
+km_curve(model, plot.type = "risk")
+```
+
+![Risk plot by treatment
+group.](censoring_files/figure-html/unnamed-chunk-8-1.png)
+
+``` r
+
+risk_comparison(model)
+#>    Followup    A_x    A_y Risk Ratio Risk Difference
+#>       <num> <fctr> <fctr>      <num>           <num>
+#> 1:       60 risk_0 risk_1  1.3382745       0.2235281
+#> 2:       60 risk_1 risk_0  0.7472308      -0.2235281
+```
+
 ## Per-protocol, censoring, weights in post-expanded data and no truncation, excused conditions for initiators and non-initiators (i.e. dynamic interventions) and a competing event
 
 ``` r
@@ -499,10 +576,6 @@ model <- SEQuential(data,
 #> censoring model created successfully
 #> 
 #> Creating Survival curves
-#> Warning: Cholesky factorization is singular or ill-conditioned; the model was
-#> fit with pivoted QR (method = 0) instead.
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
-#> Warning: prediction is not estimable for some rows of the rank-deficient design
 #> 
 #> Completed
 
@@ -510,21 +583,21 @@ km_curve(model, plot.type = "risk")
 ```
 
 ![Risk plot by treatment
-group.](censoring_files/figure-html/unnamed-chunk-8-1.png)
+group.](censoring_files/figure-html/unnamed-chunk-9-1.png)
 
 ``` r
 
 risk_data(model)
 #> Index: <Followup>
-#>       Method Followup      A  Risk
-#>       <char>    <num> <char> <num>
-#> 1: censoring       60      0    NA
-#> 2: censoring       60      1    NA
+#>       Method Followup      A       Risk
+#>       <char>    <num> <char>      <num>
+#> 1: censoring       60      0 0.01670184
+#> 2: censoring       60      1 0.02057693
 risk_comparison(model)
 #>    Followup    A_x    A_y Risk Ratio Risk Difference
 #>       <num> <fctr> <fctr>      <num>           <num>
-#> 1:       60  inc_0  inc_1         NA              NA
-#> 2:       60  inc_1  inc_0         NA              NA
+#> 1:       60  inc_0  inc_1  1.2320160     0.003875093
+#> 2:       60  inc_1  inc_0  0.8116778    -0.003875093
 ```
 
 ## Per-protocol, censoring, weights in post-expanded data and no truncation, excused conditions for initiators and non-initiators (i.e. dynamic interventions) and hazard ratio
@@ -574,5 +647,5 @@ model <- SEQuential(data,
 #> Completed
 hazard_ratio(model)
 #> Hazard ratio          LCI          UCI 
-#>     1.170182           NA           NA
+#>     1.171539           NA           NA
 ```

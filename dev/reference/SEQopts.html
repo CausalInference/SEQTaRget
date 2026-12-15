@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SEQTaRget</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.5.9001</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">1.4.6.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,6 +68,7 @@
 <span>  cense.eligible <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  cense.numerator <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  compevent <span class="op">=</span> <span class="cn">NA</span>,</span>
+<span>  compevent.model <span class="op">=</span> <span class="st">"binomial"</span>,</span>
 <span>  covariates <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  data.return <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  denominator <span class="op">=</span> <span class="cn">NA</span>,</span>
@@ -82,7 +83,10 @@
 <span>  end_of_fup.window <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  excused <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  excused.cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span><span class="op">)</span>,</span>
+<span>  excused.followup <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="cn">NA</span>, <span class="cn">NA</span><span class="op">)</span>,</span>
+<span>  expand.batch_size <span class="op">=</span> <span class="cn">NA</span>,</span>
 <span>  expand.only <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  fastglm.control <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  fastglm.method <span class="op">=</span> <span class="fl">2L</span>,</span>
 <span>  followup.class <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  followup.include <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -175,6 +179,10 @@
 <dd><p>String: column name for competing event indicator</p></dd>
 
 
+<dt id="arg-compevent-model">compevent.model<a class="anchor" aria-label="anchor" href="#arg-compevent-model"></a></dt>
+<dd><p>String: how the outcome and competing event are modelled when <code>compevent</code> is set. <code>"binomial"</code> (default) fits a pooled logistic model for each event on the same rows; <code>"multinomial"</code> fits a multinomial pooled logistic model for the three-level event (none, outcome, competing event), the discrete-time analogue of Aalen-Johansen, as two baseline-category logits. A row with both events counts as a competing event</p></dd>
+
+
 <dt id="arg-covariates">covariates<a class="anchor" aria-label="anchor" href="#arg-covariates"></a></dt>
 <dd><p>String: covariates to the right hand side of a formula object</p></dd>
 
@@ -231,8 +239,20 @@
 <dd><p>List: column names for treatment switch excuses, one per <code>treat.level</code> in the same order; column i excuses a switch away from <code>treat.level[[i]]</code> (e.g. <code>excusedZero = 1</code> excuses a switch from 0 to 1)</p></dd>
 
 
+<dt id="arg-excused-followup">excused.followup<a class="anchor" aria-label="anchor" href="#arg-excused-followup"></a></dt>
+<dd><p>Numeric: follow-up times, one per <code>treat.level</code> in the same order; a switch away from <code>treat.level[[i]]</code> is excused from follow-up <code>excused.followup[i]</code> onwards, e.g. <code>c(NA, 6)</code> excuses stopping treatment from 6 periods after starting. <code>NA</code> (default) sets no follow-up excuse for that level. Combines with <code>excused.cols</code>, needs <code>method = "censoring"</code> and, when weighted, <code>weight.preexpansion = FALSE</code></p></dd>
+
+
+<dt id="arg-expand-batch-size">expand.batch_size<a class="anchor" aria-label="anchor" href="#arg-expand-batch-size"></a></dt>
+<dd><p>Integer: number of IDs expanded at a time. The expansion works one batch of IDs at a time and stacks the results, which gives the same expanded data while keeping the memory used by the expansion to that of one batch. <code>Inf</code> expands every ID at once. Default <code>NA</code> chooses batches of about one million expanded rows</p></dd>
+
+
 <dt id="arg-expand-only">expand.only<a class="anchor" aria-label="anchor" href="#arg-expand-only"></a></dt>
 <dd><p>Logical: if <code>TRUE</code>, <code><a href="SEQuential.html">SEQuential()</a></code> returns the expanded <code>data.table</code> immediately after expansion and skips weighting, outcome modelling and survival/risk steps. Useful when you only need the expanded dataset (e.g. to inspect or store separately). Default is <code>FALSE</code></p></dd>
+
+
+<dt id="arg-fastglm-control">fastglm.control<a class="anchor" aria-label="anchor" href="#arg-fastglm-control"></a></dt>
+<dd><p>List: named list of further arguments passed to <code><a href="https://jaredhuling.org/fastglm/reference/fastglm.html" class="external-link">fastglm::fastglm()</a></code>, e.g. <code>list(maxit = 25L, tol = 1e-7)</code>, default is <code>NULL</code>. Ignored when <code>glm.package = "parglm"</code></p></dd>
 
 
 <dt id="arg-fastglm-method">fastglm.method<a class="anchor" aria-label="anchor" href="#arg-fastglm-method"></a></dt>
