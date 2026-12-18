@@ -105,6 +105,12 @@ internal.weights <- function(DT, data, params, cache) {
     if (params@method != "ITT") {
       model.data <- weight
       if (!params@weight.preexpansion && !(params@excused || params@deviation.excused)) model.data <- model.data[followup > 0, ]
+      # Rows at and after an excused switch can no longer be censored in that
+      # trial, so they say nothing about the probability of censoring. Left in,
+      # an initiator who stops with an excuse would enter the untreated arm's
+      # models (its previous treatment is now the untreated level).
+      if (!params@weight.preexpansion && (params@excused || params@deviation.excused) && "isExcused" %in% names(model.data))
+        model.data <- model.data[isExcused == 0, ]
       # A subject's first row has no previous treatment (its tx_lag is a fill with
       # treat.level[[1]]), so it is not an observation of continuing treatment
       if (params@weight.preexpansion) model.data <- model.data[model.data[, .I[-1L], by = eval(params@id)]$V1]

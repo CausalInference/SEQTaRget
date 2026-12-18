@@ -616,3 +616,22 @@ test_that("An arm with no excuse is still weighted when another arm has one", {
     expect_false(all(d$weight == 1))
   }
 })
+
+test_that("Rows after an excused switch are left out of the post-expansion weight models", {
+  skip_on_cran()
+  # Record the isExcused running count of the rows each treatment-weight model is fitted on
+  store <- new.env()
+  store$fitted <- list()
+  trace(prepare.data_cached, where = asNamespace("SEQTaRget"), print = FALSE,
+        exit = bquote(if (case == "default") assign("fitted", c(get("fitted", .(store)), list(weight[["isExcused"]])), envir = .(store))))
+  # An initiator who stops with an excuse from follow-up 6 is off treatment
+  # afterwards, so without the exclusion those rows enter the untreated arm's models
+  tryCatch(
+    suppressWarnings(SEQuential(data.table::copy(SEQdata), "ID", "time", "eligible", "tx_init", "outcome",
+                                list("N", "L", "P"), list("sex"), method = "censoring", verbose = FALSE,
+                                options = SEQopts(weighted = TRUE, excused = TRUE, excused.followup = c(NA, 6),
+                                                  weight.preexpansion = FALSE))),
+    finally = untrace(prepare.data_cached, where = asNamespace("SEQTaRget")))
+  expect_length(store$fitted, 4L)
+  for (isExcused in store$fitted) expect_true(all(isExcused == 0))
+})
