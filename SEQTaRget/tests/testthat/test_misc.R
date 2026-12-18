@@ -597,3 +597,22 @@ test_that("Percentile CIs are rescaled for bootstrap.sample < 1, ratios on the l
   expect_equal(c(cmp$`Difference 95% LCI`, cmp$`Difference 95% UCI`), unname(shrink(quantile(r1 - r0, probs), 0.15)))
   expect_equal(c(cmp$`Ratio 95% LCI`, cmp$`Ratio 95% UCI`), unname(exp(shrink(quantile(log(r1 / r0), probs), log(1.5)))))
 })
+
+test_that("An arm with no excuse is still weighted when another arm has one", {
+  skip_on_cran()
+  arm0 <- function(...) {
+    model <- suppressWarnings(SEQuential(data.table::copy(SEQdata), "ID", "time", "eligible", "tx_init", "outcome",
+                                         list("N", "L", "P"), list("sex"), method = "censoring", verbose = FALSE,
+                                         options = SEQopts(weighted = TRUE, excused = TRUE, weight.preexpansion = FALSE,
+                                                           data.return = TRUE, ...)))
+    SEQ_data(model)[followup > 0 & !is.na(outcome) & tx_init_bas == "0" & tx_init == "0"]
+  }
+  # Arm 0 has no excuse, so its trials are censored at every switch and need weights
+  for (d in list(arm0(excused.cols = c(NA, "excusedOne")),
+                 arm0(excused.cols = c(NA, NA), excused.followup = c(NA, 6)))) {
+    expect_false(anyNA(d$denominator))
+    expect_false(anyNA(d$numerator))
+    expect_gt(mean(d$denominator), 0.5)
+    expect_false(all(d$weight == 1))
+  }
+})
