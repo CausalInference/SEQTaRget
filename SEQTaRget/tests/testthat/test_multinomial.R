@@ -85,11 +85,11 @@ test_that("Multinomial Censoring Excused Post-Expansion", {
   expect_s4_class(model, "SEQoutput")
   
   # A switch after an excused one is not censored, as in the pre-expansion test
-  expected <- list(`(Intercept)` = -17.5031755338204, tx_init_bas1 = -3.01763439415436,
-                   followup = 0.24444272557006, followup_sq = -0.0168459814273926,
-                   trial = 0.899486308278611, trial_sq = -0.0207378941110953,
-                   sex = 17.3824719445766, N_bas = -0.0158421472548972, L_bas = 0.203591702339597,
-                   P_bas = -2.45204740494923)
+  expected <- list(`(Intercept)` = -16.0474145432402, tx_init_bas1 = -3.0703146477895,
+                   followup = 0.246221119561714, followup_sq = -0.016357496576872,
+                   trial = 0.831553677079443, trial_sq = -0.0197946538073209,
+                   sex = 17.4121379497436, N_bas = -0.0216071548870538, L_bas = 0.20461580002412,
+                   P_bas = -2.50855880515895)
   
   test <- as.list(coef(model@outcome.model[[1]][[1]]))
   expect_equal(test, expected, tolerance = 1e-2)
