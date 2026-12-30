@@ -105,6 +105,12 @@ internal.weights <- function(DT, data, params, cache) {
     if (params@method != "ITT") {
       model.data <- weight
       if (!params@weight.preexpansion && !(params@excused || params@deviation.excused)) model.data <- model.data[followup > 0, ]
+      # Rows at and after an excused switch can no longer be censored in that
+      # trial, so they say nothing about the probability of censoring. Left in,
+      # an initiator who stops with an excuse would enter the untreated arm's
+      # models (its previous treatment is now the untreated level).
+      if (!params@weight.preexpansion && (params@excused || params@deviation.excused) && "isExcused" %in% names(model.data))
+        model.data <- model.data[isExcused == 0, ]
       # A subject's first row has no previous treatment (its tx_lag is a fill with
       # treat.level[[1]]), so it is not an observation of continuing treatment
       if (params@weight.preexpansion) model.data <- model.data[model.data[, .I[-1L], by = eval(params@id)]$V1]
@@ -165,22 +171,23 @@ internal.weights <- function(DT, data, params, cache) {
         for (i in seq_along(params@treat.level)) {
           level <- params@treat.level[[i]]
           col <- if (params@excused) params@excused.cols[[i]] else params@deviation.excused_cols[[i]]
-          
-          if (!is.na(col)) {
-            out[tx_lag == level & get(col) != 1, 
-                denominator := inline.pred(denominator_models[[i]], .SD, params, "denominator", multi = multi, target = level, cache = cache)]
-            if (params@weight.preexpansion) {
-              # Treatment model, as in the non-excused case: flip to the
-              # probability of the treatment actually received
-              pred.level <- if (multi) level else 1
-              out[tx_lag == level & get(params@treatment) != pred.level & get(col) == 0,
-                  denominator := 1 - denominator]
-            } else {
-              # Censoring model predicting P(censored): flip to the probability
-              # of remaining uncensored. Censored rows are reset to 1 downstream.
-              out[tx_lag == level & censored == 0 & get(col) == 0,
-                  denominator := 1 - denominator]
-            }
+          # Rows where no excuse is active. An arm without an excuse column is
+          # still censored at every switch, so it is weighted on all its rows.
+          excuse_off <- if (is.na(col)) rep(TRUE, nrow(out)) else out[[col]] == 0
+
+          out[tx_lag == level & excuse_off,
+              denominator := inline.pred(denominator_models[[i]], .SD, params, "denominator", multi = multi, target = level, cache = cache)]
+          if (params@weight.preexpansion) {
+            # Treatment model, as in the non-excused case: flip to the
+            # probability of the treatment actually received
+            pred.level <- if (multi) level else 1
+            out[tx_lag == level & get(params@treatment) != pred.level & excuse_off,
+                denominator := 1 - denominator]
+          } else {
+            # Censoring model predicting P(censored): flip to the probability
+            # of remaining uncensored. Censored rows are reset to 1 downstream.
+            out[tx_lag == level & censored == 0 & excuse_off,
+                denominator := 1 - denominator]
           }
         }
 
@@ -191,11 +198,9 @@ internal.weights <- function(DT, data, params, cache) {
           for (i in seq_along(params@treat.level)) {
             level <- params@treat.level[[i]]
             col <- if (params@excused) params@excused.cols[[i]] else params@deviation.excused_cols[[i]]
-            if (!is.na(col)) {
-              out[get(params@treatment) == level & get(col) == 0, 
-                  numerator := inline.pred(numerator_models[[i]], .SD, params, "numerator", multi = multi, target = level, cache = cache)
-                  ]
-            }
+            excuse_off <- if (is.na(col)) rep(TRUE, nrow(out)) else out[[col]] == 0
+            out[get(params@treatment) == level & excuse_off,
+                numerator := inline.pred(numerator_models[[i]], .SD, params, "numerator", multi = multi, target = level, cache = cache)]
           }
           # As for the denominator, the censoring model predicts P(censored)
           out[censored == 0, numerator := 1 - numerator]

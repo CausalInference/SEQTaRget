@@ -32,6 +32,7 @@ Authors:
 
 Other contributors:
 \itemize{
+  \item National Institute for Health and Care Research (NIHR Better Methods, Better Research programme, NIHR510725) [funder]
   \item The President and Fellows of Harvard College (ROR: 03vek6s52, \verb{https://ror.org/03vek6s52}) [copyright holder]
 }
 

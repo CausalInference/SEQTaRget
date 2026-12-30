@@ -172,3 +172,11 @@ several different avenues:
         2.  Add tests to added portions of code if they are not already
             covered in existing tests
         3.  Pass R-CMD-Check (initiated on PR) with 0-0-0 status
+
+## Funding
+
+Tom Palmer and Paul Madley-Dowd received funding from the National
+Institute for Health and Care Research (NIHR) Better Methods, Better
+Research programme (NIHR510725). The views expressed are those of the
+authors and not necessarily those of the NIHR or the Department of
+Health and Social Care.

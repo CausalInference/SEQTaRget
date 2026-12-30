@@ -597,3 +597,43 @@ test_that("Percentile CIs are rescaled for bootstrap.sample < 1, ratios on the l
   expect_equal(c(cmp$`Difference 95% LCI`, cmp$`Difference 95% UCI`), unname(shrink(quantile(r1 - r0, probs), 0.15)))
   expect_equal(c(cmp$`Ratio 95% LCI`, cmp$`Ratio 95% UCI`), unname(exp(shrink(quantile(log(r1 / r0), probs), log(1.5)))))
 })
+
+test_that("An arm with no excuse is still weighted when another arm has one", {
+  skip_on_cran()
+  arm0 <- function(...) {
+    model <- suppressWarnings(SEQuential(data.table::copy(SEQdata), "ID", "time", "eligible", "tx_init", "outcome",
+                                         list("N", "L", "P"), list("sex"), method = "censoring", verbose = FALSE,
+                                         options = SEQopts(weighted = TRUE, excused = TRUE, weight.preexpansion = FALSE,
+                                                           data.return = TRUE, ...)))
+    SEQ_data(model)[followup > 0 & !is.na(outcome) & tx_init_bas == "0" & tx_init == "0"]
+  }
+  # Arm 0 has no excuse, so its trials are censored at every switch and need weights
+  for (d in list(arm0(excused.cols = c(NA, "excusedOne")),
+                 arm0(excused.cols = c(NA, NA), excused.followup = c(NA, 6)))) {
+    expect_false(anyNA(d$denominator))
+    expect_false(anyNA(d$numerator))
+    expect_gt(mean(d$denominator), 0.5)
+    expect_false(all(d$weight == 1))
+  }
+})
+
+test_that("Rows after an excused switch are left out of the post-expansion weight models", {
+  skip_on_cran()
+  # Record the isExcused running count of the rows each treatment-weight model is fitted on
+  store <- new.env()
+  store$fitted <- list()
+  # Named as a string: outside devtools::load_all() the internal function is not
+  # visible from the test environment, only through where
+  trace("prepare.data_cached", where = asNamespace("SEQTaRget"), print = FALSE,
+        exit = bquote(if (case == "default") assign("fitted", c(get("fitted", .(store)), list(weight[["isExcused"]])), envir = .(store))))
+  # An initiator who stops with an excuse from follow-up 6 is off treatment
+  # afterwards, so without the exclusion those rows enter the untreated arm's models
+  tryCatch(
+    suppressWarnings(SEQuential(data.table::copy(SEQdata), "ID", "time", "eligible", "tx_init", "outcome",
+                                list("N", "L", "P"), list("sex"), method = "censoring", verbose = FALSE,
+                                options = SEQopts(weighted = TRUE, excused = TRUE, excused.followup = c(NA, 6),
+                                                  weight.preexpansion = FALSE))),
+    finally = untrace("prepare.data_cached", where = asNamespace("SEQTaRget")))
+  expect_length(store$fitted, 4L)
+  for (isExcused in store$fitted) expect_true(all(isExcused == 0))
+})

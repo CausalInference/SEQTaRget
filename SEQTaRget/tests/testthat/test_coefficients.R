@@ -128,11 +128,11 @@ test_that("Post-Expansion Excused Censoring", {
   # Untruncated: a weight.upper = 1 cap here once hid weights of around 1e16
   expect_lt(model@weight.statistics[[1]][[1]]$max, 5)
 
-  expected <- list(`(Intercept)` = -8.31196052606284, tx_init_bas1 = 0.182052159762364, 
-                   followup = 0.0342238697547925, followup_sq = -0.000137233831767321, 
-                   trial = 0.066462415631106, trial_sq = 0.000499927786902554, 
-                   sex = 0.150328280690542, N_bas = 0.00126188509605826, L_bas = 0.00288192143501586, 
-                   P_bas = 0.359067401840662)
+  expected <- list(`(Intercept)` = -8.41953425848177, tx_init_bas1 = 0.18955280364407, 
+                   followup = 0.0349187851096826, followup_sq = -0.000135511369293933, 
+                   trial = 0.0682176400796841, trial_sq = 0.000491012022676729, 
+                   sex = 0.152926017897595, N_bas = 0.00161412632543568, L_bas = 0.00142430656377024, 
+                   P_bas = 0.368182738409136)
 
   test <- as.list(coef(model@outcome.model[[1]][[1]]))
   expect_equal(test, expected, tolerance = 1e-2)
